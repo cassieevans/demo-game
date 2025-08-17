@@ -1,0 +1,22 @@
+{
+  "name": "canvas-template",
+  "version": "1.0.0",
+  "description": "",
+  "source": "src/index.html",
+  "scripts": {
+    "start": "parcel src/index.html",
+    "build": "parcel build src/index.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "gsap": "^3.9.1",
+    "howler": "^2.2.3"
+  },
+  "devDependencies": {
+    "@parcel/transformer-inline-string": "^2.15.4",
+    "parcel": "^2.14.0"
+  },
+  "type": "module"
+}
