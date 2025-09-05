@@ -1,0 +1,195 @@
+@font-face {
+    font-family: 'ChunkyMosaic';
+    src: url('./fonts/ChunkyMosaic.woff2') format('woff2'),
+        url('./fonts/ChunkyMosaic.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PixelFlicker';
+    src: url('./fonts/PixelFlicker.woff2') format('woff2'),
+        url('./fonts/PixelFlicker.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* canvas {
+    display: none;
+} */
+
+html {
+    --dark: #193447;
+    --light: #D0D0D0;
+    --white: #D5E0E5;
+    --light-green: #8AA1A5;
+}
+
+html,
+body {
+    margin: 0;
+    background-color: var(--light-green);
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'PixelFlicker';
+    font-weight: 500;
+    font-style: normal;
+}
+
+.intro {
+    display: none;
+}
+
+.intro-text {
+    display: block;
+    font-size: 30vw;
+    position: fixed;
+    top: 15vh;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    z-index: 3;
+}
+
+.intro-text span {
+    display: block;
+    position: absolute;
+    top: 1rem;
+    width: 100%;
+    z-index: 999;
+}
+
+.intro-text span:last-child {
+    background: linear-gradient(0deg, #D5E0E5, #D0D0D0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    z-index: 2;
+}
+
+.intro-text span:first-child {
+    color: var(--dark);
+    transform: translate(1vw, 1vw);
+    z-index: 1;
+}
+
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-image: url("/src/img/pixel-pattern.png");
+    background-size: 200px 200px;
+    width: 200vw;
+    height: 200px;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+.bg-bottom {
+    position: fixed;
+    bottom: 200px;
+    transform: rotate(180deg);
+    left: 0;
+    background-image: url("/src/img/pixel-pattern.png");
+    background-size: 100px 100px;
+    width: 100vw;
+    height: 100px;
+    z-index: 1;
+}
+
+.desk {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background-color: #7f86a1;
+    background-image: url("/src/img/pixel-pattern.png");
+    background-size: 100px 100px;
+    background-repeat: repeat-x;
+    width: 200vw;
+    height: 200px;
+    z-index: 2;
+}
+
+.intro-computer {
+    position: fixed;
+    left: 50%;
+    bottom: 50px;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: 33%;
+}
+
+.intro-computer:before {
+    content: "";
+    background-color: #518E8F;
+    width: 81%;
+    height: 49%;
+    position: absolute;
+    top: 5%;
+    left: 8%;
+    z-index: -1;
+}
+
+.intro-computer img {
+    width: 100%;
+}
+
+.intro-computer p {
+    position: absolute;
+    width: 40%;
+    top: 18%;
+    left: 30%;
+    text-align: center;
+    font-size: 2vw;
+    color: var(--dark);
+
+}
+
+.intro:after {
+    content: "";
+    position: fixed;
+    width: calc(100% - 6rem);
+    height: calc(100% - 6rem);
+    left: 3rem;
+    top: 3rem;
+    outline: 10px var(--light) solid;
+    z-index: 999;
+}
+
+.stats {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    padding: 1rem;
+    flex-direction: column;
+}
+
+.stats svg {
+    width: 150px;
+}
+
+.stats .bar {
+    display: flex;
+    font-size: 2vw;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.stats .bar p {
+    padding: 1rem;
+    color: var(--dark);
+    margin: 0;
+}
+
+.admin-tasks {
+    display: flex;
+    padding-left: 0.7rem;
+}
+
+.admin-tasks img {
+    width: 45px;
+    image-rendering: pixelated;
+}

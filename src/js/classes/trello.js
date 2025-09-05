@@ -1,0 +1,116 @@
+import gsap from 'gsap';
+import { createImage, createImageAsync } from '../utils/images.js';
+
+let spriteTrello = new URL('../../img/trello.png', import.meta.url);
+
+import { gravity } from '../constants.js';
+
+export class Trello {
+	constructor({
+		c,
+		canvas,
+		position,
+		velocity,
+		distance = {
+			limit: 50,
+			traveled: 0
+		},
+		energy
+	}) {
+		this.c = c;
+		this.canvas = canvas;
+		this.position = {
+			x: position.x,
+			y: position.y
+		};
+
+		this.fixedPosition = {
+			x: position.x,
+			y: position.y
+		};
+
+		this.velocity = {
+			x: velocity.x,
+			y: velocity.y
+		};
+
+		this.rotation = 0;
+
+		this.width = 80;
+		this.height = 80;
+
+		this.image = createImage(spriteTrello);
+		this.frames = 0;
+
+		this.distance = distance;
+
+		this.inflictingDamage = false;
+		this.isCompleted = false;
+	}
+
+	draw() {
+		this.c.save();
+
+		let drawX = this.isCompleted ? this.fixedPosition.x : this.position.x;
+		let drawY = this.isCompleted ? this.fixedPosition.y : this.position.y;
+
+		// Translate to the center of the image
+		this.c.translate(drawX + this.width / 2, drawY + this.height / 2);
+
+		// Apply rotation
+		this.c.rotate(this.rotation);
+
+		// Draw image centered on (0,0)
+		this.c.drawImage(
+			this.image,
+			-this.width / 2,
+			-this.height / 2,
+			this.width,
+			this.height
+		);
+
+		this.c.restore();
+	}
+
+	update() {
+		this.draw();
+		if (this.isCompleted) return;
+		this.position.x += this.velocity.x;
+		this.position.y += this.velocity.y;
+
+		if (this.position.y + this.height + this.velocity.y <= this.canvas.height)
+			this.velocity.y += gravity;
+
+		// walk the trello back and forth
+		this.distance.traveled += Math.abs(this.velocity.x);
+
+		if (this.distance.traveled > this.distance.limit) {
+			this.distance.traveled = 0;
+			this.velocity.x = -this.velocity.x;
+		}
+	}
+
+	die(completedCount) {
+		if (this.isCompleted) return;
+		this.isCompleted = true;
+
+		console.log(80 * completedCount);
+
+		gsap.fromTo(
+			this.fixedPosition,
+			{
+				x: this.position.x,
+				y: this.position.y
+			},
+			{
+				x: window.innerWidth - this.width * 2,
+				y: 80 * completedCount, // adjust this based on number of trellos
+				ease: 'back.out'
+			}
+		);
+		gsap.to(this, {
+			rotation: 2 * Math.PI,
+			ease: 'back.out'
+		});
+	}
+}

@@ -2,19 +2,3019 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<title>Canvas Boilerplate | Chris Courses</title>
-		<style>
-			body {
-				margin: 0;
-				background-color: black;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				height: 100vh;
-			}
-		</style>
+		<title>Smashing Game | BTW</title>
 	</head>
+	<link
+		rel="preload"
+		href="./fonts/PixelFlicker.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin
+	/>
+	<link rel="stylesheet" href="styles.css" />
 	<body>
+		<div class="intro">
+			<h1 class="intro-text">
+				<span>BTO</span>
+				<span>BTO</span>
+			</h1>
+			<div class="bg"></div>
+			<div class="desk"></div>
+			<div class="bg-bottom"></div>
+
+			<div class="intro-computer">
+				<p>back to the office.</p>
+				<img src="./img/computer.png" alt="" />
+			</div>
+		</div>
+
+		<div class="stats">
+			<div class="bar energy">
+				<p>energy</p>
+				<svg
+					viewBox="0 0 332 57"
+					version="1.1"
+					style="
+						fill-rule: evenodd;
+						clip-rule: evenodd;
+						stroke-linejoin: round;
+						stroke-miterlimit: 2;
+					"
+				>
+					<g transform="matrix(1,0,0,1,-925.325,-40.521)">
+						<defs>
+							<mask id="energy-mask">
+								<g transform="matrix(1,0,0,1,926.714,101.785)">
+									<rect
+										class="energy-progress"
+										x="-1.33"
+										y="-60.854"
+										width="332.909"
+										height="57.107"
+										style="fill: rgb(235, 235, 235)"
+									/>
+								</g>
+							</mask>
+						</defs>
+						<path
+							d="M942.756,44.879L934.04,53.594L929.683,62.31L929.683,75.383L934.04,84.098L942.756,92.814L1239.08,92.814L1247.8,84.098L1252.15,75.383L1252.15,62.31L1247.8,53.594L1239.08,44.879L942.756,44.879Z"
+							style="fill: rgb(222, 222, 222); fill-rule: nonzero"
+						/>
+						<g mask="url(#energy-mask)">
+							<path
+								d="M942.756,44.879L934.04,53.594L929.683,62.31L929.683,75.383L934.04,84.098L942.756,92.814L1239.08,92.814L1247.8,84.098L1252.15,75.383L1252.15,62.31L1247.8,53.594L1239.08,44.879L942.756,44.879Z"
+								class="energy-color"
+								style="fill: rgb(26, 216, 102); fill-rule: nonzero"
+							/>
+							<g>
+								<rect
+									x="934.04"
+									y="79.741"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="942.756"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="947.113"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="951.471"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="955.829"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="960.186"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="964.544"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="968.902"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="973.26"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="977.617"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="981.975"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="986.333"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="990.69"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="995.048"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="999.406"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1003.76"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1008.12"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1012.48"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1016.84"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1021.19"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1025.55"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1029.91"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1034.27"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1038.62"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1042.98"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1047.34"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1051.7"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1056.06"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1060.41"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1064.77"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1069.13"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1073.49"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1077.84"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1082.2"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1086.56"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1090.92"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1095.28"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1099.63"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1103.99"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1108.35"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1112.71"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1117.06"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1121.42"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1125.78"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1130.14"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1134.5"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1138.85"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1143.21"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1147.57"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1151.92"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1156.28"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1160.64"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1165"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1169.36"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1173.71"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1178.07"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1182.43"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1186.79"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1191.14"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1195.5"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1199.86"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1204.22"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1208.58"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1212.93"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1217.29"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1221.65"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="938.398"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1243.44"
+									y="79.741"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1234.72"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1230.36"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1226.01"
+									y="88.456"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1239.08"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+							</g>
+							<g>
+								<rect
+									x="934.04"
+									y="75.383"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="942.756"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="947.113"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="951.471"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="955.829"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="960.186"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="964.544"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="968.902"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="973.26"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="977.617"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="981.975"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="986.333"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="990.69"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="995.048"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="999.406"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1003.76"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1008.12"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1012.48"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1016.84"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1021.19"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1025.55"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1029.91"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1034.27"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1038.62"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1042.98"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1047.34"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1051.7"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1056.06"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1060.41"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1064.77"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1069.13"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1073.49"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1077.84"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1082.2"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1086.56"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1090.92"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1095.28"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1099.63"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1103.99"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1108.35"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1112.71"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1117.06"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1121.42"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1125.78"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1130.14"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1134.5"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1138.85"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1143.21"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1147.57"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1151.92"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1156.28"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1160.64"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1165"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1169.36"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1173.71"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1178.07"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1182.43"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1186.79"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1191.14"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1195.5"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1199.86"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1204.22"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1208.58"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1212.93"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1217.29"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1221.65"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="938.398"
+									y="79.741"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1243.44"
+									y="75.383"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1234.72"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1230.36"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1226.01"
+									y="84.098"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+								<rect
+									x="1239.08"
+									y="79.741"
+									width="4.358"
+									height="4.358"
+									style="fill: #393a3ba8"
+								/>
+							</g>
+							<g opacity="0.26">
+								<g>
+									<g>
+										<rect
+											x="1243.44"
+											y="53.594"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1234.72"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1230.36"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1226.01"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1221.65"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1217.29"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1212.93"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1208.58"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1204.22"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1199.86"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1195.5"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1191.14"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1186.79"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1182.43"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1178.07"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1173.71"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1169.36"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1165"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1160.64"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1156.28"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1151.92"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1147.57"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1143.21"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1138.85"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1134.5"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1130.14"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1125.78"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1121.42"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1117.06"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1112.71"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1108.35"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1103.99"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1099.63"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1095.28"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1090.92"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1086.56"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1082.2"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1077.84"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1073.49"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1069.13"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1064.77"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1060.41"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1056.06"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1051.7"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1047.34"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1042.98"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1038.62"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1034.27"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1029.91"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1025.55"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1021.19"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1016.84"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1012.48"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1008.12"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1003.76"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="999.406"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="995.048"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="990.69"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="986.333"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="981.975"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="977.617"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="973.26"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="968.902"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="964.544"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="960.186"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="955.829"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="1239.08"
+											y="49.237"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="934.04"
+											y="53.594"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="934.04"
+											y="57.952"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="942.756"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="942.756"
+											y="49.237"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="947.113"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="951.471"
+											y="44.879"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="938.398"
+											y="49.237"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+									<g>
+										<rect
+											x="938.398"
+											y="53.594"
+											width="4.358"
+											height="4.358"
+											style="fill: white"
+										/>
+									</g>
+								</g>
+							</g>
+						</g>
+						<g>
+							<rect
+								x="1252.15"
+								y="62.31"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="925.325"
+								y="62.31"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1247.8"
+								y="57.952"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1247.8"
+								y="53.594"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="929.683"
+								y="57.952"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="929.683"
+								y="53.594"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1243.44"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1234.72"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1230.36"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1226.01"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1239.08"
+								y="44.879"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="934.04"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="942.756"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="947.113"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="951.471"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="938.398"
+								y="44.879"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="925.325"
+								y="71.025"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="925.325"
+								y="66.668"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1252.15"
+								y="71.025"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1252.15"
+								y="66.668"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="929.683"
+								y="75.383"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="929.683"
+								y="79.741"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1247.8"
+								y="75.383"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1247.8"
+								y="79.741"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="934.04"
+								y="84.098"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="942.756"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="947.113"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="951.471"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="955.829"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="955.829"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="960.186"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="960.186"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="964.544"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="964.544"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="968.902"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="968.902"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="973.26"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="973.26"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="977.617"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="977.617"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="981.975"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="981.975"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="986.333"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="986.333"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="990.69"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="990.69"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="995.048"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="995.048"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="999.406"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="999.406"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1003.76"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1003.76"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1008.12"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1008.12"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1012.48"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1012.48"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1016.84"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1016.84"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1021.19"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1021.19"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1025.55"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1025.55"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1029.91"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1029.91"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1034.27"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1034.27"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1038.62"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1038.62"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1042.98"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1042.98"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1047.34"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1047.34"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1051.7"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1051.7"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1056.06"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1056.06"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1060.41"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1060.41"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1064.77"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1064.77"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1069.13"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1069.13"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1073.49"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1073.49"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1077.84"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1077.84"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1082.2"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1082.2"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1086.56"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1086.56"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1090.92"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1090.92"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1095.28"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1095.28"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1099.63"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1099.63"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1103.99"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1103.99"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1108.35"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1108.35"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1112.71"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1112.71"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1117.06"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1117.06"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1121.42"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1121.42"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1125.78"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1125.78"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1130.14"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1130.14"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1134.5"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1134.5"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1138.85"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1138.85"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1143.21"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1143.21"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1147.57"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1147.57"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1151.92"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1151.92"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1156.28"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1156.28"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1160.64"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1160.64"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1165"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1165"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1169.36"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1169.36"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1173.71"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1173.71"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1178.07"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1178.07"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1182.43"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1182.43"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1186.79"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1186.79"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1191.14"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1191.14"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1195.5"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1195.5"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1199.86"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1199.86"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1204.22"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1204.22"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1208.58"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1208.58"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1212.93"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1212.93"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1217.29"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1217.29"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1221.65"
+								y="40.521"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1221.65"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="938.398"
+								y="88.456"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1243.44"
+								y="84.098"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1234.72"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1230.36"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1226.01"
+								y="92.814"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+							<rect
+								x="1239.08"
+								y="88.456"
+								width="4.358"
+								height="4.358"
+								style="fill: rgb(0, 6, 0)"
+							/>
+						</g>
+
+						<g>
+							<rect
+								x="947.113"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="951.471"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="955.829"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="960.186"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="964.544"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="968.902"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="973.26"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="977.617"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="981.975"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="986.333"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="990.69"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="995.048"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="999.406"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="1012.48"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="1016.84"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="1021.19"
+								y="49.237"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="942.756"
+								y="53.594"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+							<rect
+								x="938.398"
+								y="57.952"
+								width="4.358"
+								height="4.358"
+								style="fill: white"
+							/>
+						</g>
+					</g>
+				</svg>
+			</div>
+			<div class="bar admin">
+				<p>admin</p>
+				<div class="admin-tasks">
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+					<img src="./img/paper.png" alt="" />
+				</div>
+			</div>
+		</div>
+
 		<canvas></canvas>
 		<script type="module" src="./js/canvas.js"></script>
 	</body>
