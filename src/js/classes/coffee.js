@@ -3,6 +3,8 @@ import { createImage } from '../utils/images.js';
 let spriteCoffee = new URL('../../img/coffee.png', import.meta.url);
 let coffeeImage = createImage(spriteCoffee);
 
+import { gravity, showSprites } from '../constants.js';
+
 export class Coffee {
 	constructor({ c, x, y, block, text }) {
 		this.c = c;
@@ -35,20 +37,27 @@ export class Coffee {
 	}
 
 	draw() {
-		this.c.fillStyle = 'red';
-		this.c.fillRect(this.position.x, this.position.y, this.width, this.height);
-
-		this.c.drawImage(
-			this.image,
-			this.currentFrame * this.frameWidth,
-			0, // sourceX, sourceY
-			this.frameWidth, // source width
-			this.image.height, // source height
-			this.position.x, // destination X (same as hitbox)
-			this.position.y - this.cropTop, // destination Y (move up)
-			this.width, // destination width (wider)
-			this.height + this.cropTop // destination height (taller on top only)
-		);
+		if (!showSprites) {
+			this.c.fillStyle = 'red';
+			this.c.fillRect(
+				this.position.x,
+				this.position.y,
+				this.width,
+				this.height
+			);
+		} else {
+			this.c.drawImage(
+				this.image,
+				this.currentFrame * this.frameWidth,
+				0, // sourceX, sourceY
+				this.frameWidth, // source width
+				this.image.height, // source height
+				this.position.x, // destination X (same as hitbox)
+				this.position.y - this.cropTop, // destination Y (move up)
+				this.width, // destination width (wider)
+				this.height + this.cropTop // destination height (taller on top only)
+			);
+		}
 	}
 
 	toggleFrame() {

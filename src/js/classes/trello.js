@@ -3,7 +3,7 @@ import { createImage, createImageAsync } from '../utils/images.js';
 
 let spriteTrello = new URL('../../img/trello.png', import.meta.url);
 
-import { gravity } from '../constants.js';
+import { gravity, showSprites } from '../constants.js';
 
 export class Trello {
 	constructor({
@@ -60,14 +60,24 @@ export class Trello {
 		// Apply rotation
 		this.c.rotate(this.rotation);
 
-		// Draw image centered on (0,0)
-		this.c.drawImage(
-			this.image,
-			-this.width / 2,
-			-this.height / 2,
-			this.width,
-			this.height
-		);
+		if (!showSprites) {
+			this.c.fillStyle = 'yellow';
+			this.c.fillRect(
+				-this.width / 2,
+				-this.height / 2,
+				this.width,
+				this.height
+			);
+		} else {
+			// Draw image centered on (0,0)
+			this.c.drawImage(
+				this.image,
+				-this.width / 2,
+				-this.height / 2,
+				this.width,
+				this.height
+			);
+		}
 
 		this.c.restore();
 	}

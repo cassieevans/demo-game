@@ -2,8 +2,9 @@ import gsap from 'gsap';
 import { createImage, createImageAsync } from '../utils/images.js';
 
 let spriteEnemy = new URL('../../img/chat.png', import.meta.url);
+let image = createImage(spriteEnemy);
 
-import { gravity } from '../constants.js';
+import { gravity, showSprites } from '../constants.js';
 
 export class PowerUp {
 	constructor({ c, canvas, position, energy, admin, player }) {
@@ -25,32 +26,38 @@ export class PowerUp {
 		this.isCollecting = false;
 		this.scale = 1;
 
-		this.image = createImage(spriteEnemy);
+		this.image = image;
 		this.animate();
 	}
 
 	draw() {
 		this.c.save();
-		// this.c.fillStyle = 'red';
-		// this.c.fillRect(this.position.x, this.position.y, this.width, this.height);
-
 		// Translate to the center of the image
 		this.c.translate(
 			this.position.x + this.width / 2,
 			this.position.y + this.height / 2
 		);
-
 		// Apply rotation
 		this.c.rotate(this.rotation);
-
 		// Draw image centered on (0,0)
-		this.c.drawImage(
-			this.image,
-			(-this.width * this.scale) / 2,
-			(-this.height * this.scale) / 2,
-			this.width * this.scale,
-			this.height * this.scale
-		);
+
+		if (!showSprites) {
+			this.c.fillStyle = 'red';
+			this.c.fillRect(
+				(-this.width * this.scale) / 2,
+				(-this.height * this.scale) / 2,
+				this.width * this.scale,
+				this.height * this.scale
+			);
+		} else {
+			this.c.drawImage(
+				this.image,
+				(-this.width * this.scale) / 2,
+				(-this.height * this.scale) / 2,
+				this.width * this.scale,
+				this.height * this.scale
+			);
+		}
 
 		this.c.restore();
 	}

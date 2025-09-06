@@ -10,6 +10,8 @@ import gsap from 'gsap';
 import { Physics2DPlugin } from 'gsap/Physics2DPlugin';
 gsap.registerPlugin(Physics2DPlugin);
 
+import { showSprites } from '../constants.js';
+
 class Paper {
 	constructor({ c, x, y, width, height, scale }) {
 		this.c = c;
@@ -31,14 +33,23 @@ class Paper {
 		// Rotate around center
 		this.c.rotate(this.rotation);
 
-		// Draw image centered
-		this.c.drawImage(
-			this.image,
-			-this.width / 2,
-			-this.height / 2,
-			this.width * this.scale,
-			this.height * this.scale
-		);
+		if (!showSprites) {
+			this.c.fillStyle = 'yellow';
+			this.c.fillRect(
+				-this.width / 2,
+				-this.height / 2,
+				this.width * this.scale,
+				this.height * this.scale
+			);
+		} else {
+			this.c.drawImage(
+				this.image,
+				-this.width / 2,
+				-this.height / 2,
+				this.width * this.scale,
+				this.height * this.scale
+			);
+		}
 
 		this.c.restore();
 	}
@@ -74,20 +85,27 @@ export class Printer {
 		const overlapTop = 20;
 		const overlapRight = 30;
 
-		// this.c.fillStyle = 'red';
-		// this.c.fillRect(this.position.x, this.position.y, this.width, this.height);
-
-		this.c.drawImage(
-			this.image,
-			0,
-			0, // sourceX, sourceY
-			this.image.width, // source width
-			this.image.height, // source height
-			this.position.x, // destination X (same as hitbox)
-			this.position.y - overlapTop, // destination Y (move up)
-			this.width + overlapRight, // destination width (wider)
-			this.height + overlapTop // destination height (taller on top only)
-		);
+		if (!showSprites) {
+			this.c.fillStyle = 'yellow';
+			this.c.fillRect(
+				this.position.x,
+				this.position.y,
+				this.width,
+				this.height
+			);
+		} else {
+			this.c.drawImage(
+				this.image,
+				0,
+				0, // sourceX, sourceY
+				this.image.width, // source width
+				this.image.height, // source height
+				this.position.x, // destination X (same as hitbox)
+				this.position.y - overlapTop, // destination Y (move up)
+				this.width + overlapRight, // destination width (wider)
+				this.height + overlapTop // destination height (taller on top only)
+			);
+		}
 
 		// Draw all paper pieces every frame
 		this.papers.forEach((paper) => {

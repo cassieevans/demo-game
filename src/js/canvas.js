@@ -21,7 +21,6 @@ import {
 	objectsTouch
 } from './utils/collisions.js';
 
-let platform = new URL('../img/platform.png', import.meta.url);
 let background = new URL('../img/background.png', import.meta.url);
 let platformSmallTall = new URL(
 	'../img/platformSmallTall.png',
@@ -31,10 +30,10 @@ let platformSmallTall = new URL(
 let block = new URL('../img/block.png', import.meta.url);
 let blockTri = new URL('../img/blockTri.png', import.meta.url);
 
-let mdPlatform = new URL('../img/mdPlatform.png', import.meta.url);
-let lgPlatform = new URL('../img/lgPlatform.png', import.meta.url);
-let tPlatform = new URL('../img/tPlatform.png', import.meta.url);
-let xtPlatform = new URL('../img/xtPlatform.png', import.meta.url);
+let floorPlatform = new URL('../img/floor.png', import.meta.url);
+
+let cubicleOne = new URL('../img/cubicle-pc-off.png', import.meta.url);
+let cubicleTwo = new URL('../img/cubicle-pc-on.png', import.meta.url);
 
 let spriteRunLeft = new URL('../img/run-left.png', import.meta.url);
 let spriteRunRight = new URL('../img/run-right.png', import.meta.url);
@@ -52,7 +51,7 @@ let spriteDeath = new URL('../img/die.png', import.meta.url);
 let spriteDrinkCoffee = new URL('../img/coffee-right.png', import.meta.url);
 
 import { audio } from './audio.js';
-import { gravity, floor, showSprites } from './constants.js';
+import { gravity, floor, showSprites, scrollMax } from './constants.js';
 
 gsap.registerPlugin(RoughEase);
 
@@ -65,7 +64,7 @@ canvas.height = window.innerHeight;
 class Player {
 	constructor({ y }) {
 		this.speed = 10;
-		this.isJumping = false;
+
 		this.isLeft = false;
 
 		this.jumpCount = 0;
@@ -80,10 +79,11 @@ class Player {
 			y: 0
 		};
 
-		this.width = 75;
-		this.height = 300;
-
 		this.image = createImage(spriteIdleRight);
+
+		this.width = 75;
+		this.height = 200;
+
 		this.frames = 0;
 		this.sprites = {
 			idle: {
@@ -127,28 +127,38 @@ class Player {
 
 		this.color = 'rgba(255, 0, 0, 0)';
 
+		this.state = 'idle';
 		this.idle();
 	}
 
 	draw() {
+		this.height = this.image.height / 2;
+
 		const drawWidth = this.width * 4;
 		const drawOffsetX = (drawWidth - this.width) / 2;
 
+		const drawY = this.position.y - this.image.height + this.height * 1.5;
+
 		c.save();
 		c.globalAlpha = this.opacity;
-		c.fillStyle = this.color;
-		c.fillRect(this.position.x, this.position.y, this.width, this.height);
-		c.drawImage(
-			this.currentSprite,
-			this.currentCropWidth * this.frames,
-			0,
-			this.currentCropWidth,
-			280,
-			this.position.x - drawOffsetX,
-			this.position.y,
-			drawWidth,
-			this.height
-		);
+
+		if (!showSprites) {
+			c.fillStyle = 'green';
+			c.fillRect(this.position.x, this.position.y, this.width, this.height);
+		} else {
+			c.drawImage(
+				this.currentSprite,
+				this.currentCropWidth * this.frames,
+				0,
+				this.currentCropWidth,
+				this.image.height,
+				this.position.x - drawOffsetX,
+				drawY,
+				drawWidth,
+				this.image.height
+			);
+		}
+
 		c.restore();
 	}
 
@@ -160,6 +170,46 @@ class Player {
 		if (this.position.y + this.height + this.velocity.y <= canvas.height)
 			this.velocity.y += gravity;
 	}
+
+	setState(newState, direction = null) {
+		if (this.state === newState || this.animInProgress) return;
+	
+		this.state = newState;
+	
+		switch (newState) {
+			case 'idle':
+				this.idle(); // Your existing idle method
+				break;
+	
+			case 'run':
+				this.run(direction);
+				break;
+	
+			case 'jump':
+				this.jump(direction);
+				break;
+	
+			case 'land':
+				this.land();
+				break;
+	
+			case 'damage':
+				this.damage(); // pass any arguments if needed
+				break;
+	
+			case 'drink':
+				this.drink();
+				break;
+	
+			case 'death':
+				this.die();
+				break;
+	
+			default:
+				console.warn(`Unknown state: ${newState}`);
+		}
+	}
+	
 
 	run(direction) {
 		if (this.animInProgress) return;
@@ -350,7 +400,12 @@ class Platform {
 	}
 
 	draw() {
-		c.drawImage(this.image, this.position.x, this.position.y);
+		if (!showSprites) {
+			c.fillStyle = 'yellow';
+			c.fillRect(this.position.x, this.position.y, this.width, this.height);
+		} else {
+			c.drawImage(this.image, this.position.x, this.position.y);
+		}
 
 		if (this.text) {
 			c.font = '20px Arial';
@@ -381,6 +436,10 @@ class GenericObject {
 	}
 
 	draw() {
+		// if (!showSprites) {
+		// 	c.fillStyle = 'yellow';
+		// 	c.fillRect(this.position.x, this.position.y, this.width, this.height);
+		// } else {
 		c.drawImage(this.image, this.position.x, this.position.y);
 	}
 
@@ -435,11 +494,10 @@ class FloatingText {
 	}
 }
 
-let platformImage;
 let platformSmallTallImage;
-let lgPlatformImage;
-let tPlatformImage;
-let xtPlatformImage;
+
+let cubicleOneImage;
+let cubicleTwoImage;
 let blockImage;
 let blockTriImage;
 
@@ -467,6 +525,7 @@ function lose() {
 }
 
 async function init() {
+
 	player = new Player({
 		y: canvas.height - floor - 400 // little drop on load
 	});
@@ -498,11 +557,11 @@ async function init() {
 	coffee = null;
 	elevator = null;
 
-	platformImage = await createImageAsync(platform);
+	let floorPlatformImage = await createImageAsync(floorPlatform);
+
 	platformSmallTallImage = await createImageAsync(platformSmallTall);
-	lgPlatformImage = await createImageAsync(lgPlatform);
-	tPlatformImage = await createImageAsync(tPlatform);
-	xtPlatformImage = await createImageAsync(xtPlatform);
+	cubicleOneImage = await createImageAsync(cubicleOne);
+	cubicleTwoImage = await createImageAsync(cubicleTwo);
 
 	blockImage = await createImageAsync(block);
 	blockTriImage = await createImageAsync(blockTri);
@@ -572,175 +631,58 @@ async function init() {
 		})
 	];
 
+	let gap = 250
+
 	platforms = [
 		new Platform({
-			x: 908 + 100,
-			y: 300,
-			image: blockTriImage,
-			block: true
-		}),
-		new Platform({
-			x: 908 + 100 + blockImage.width,
-			y: 100,
-			image: blockImage,
-			block: true
-		}),
-		new Platform({
-			x: 1991 + lgPlatformImage.width - tPlatformImage.width,
-			y: canvas.height - lgPlatformImage.height - tPlatformImage.height,
-			image: tPlatformImage,
-			block: false
-		}),
-		new Platform({
-			x: 1991 + lgPlatformImage.width - tPlatformImage.width - 100,
-			y:
-				canvas.height -
-				lgPlatformImage.height -
-				tPlatformImage.height +
-				blockImage.height,
-			image: blockImage,
-			block: true
-		}),
-		new Platform({
-			x: 5712 + xtPlatformImage.width + 175,
-			y: canvas.height - xtPlatformImage.height,
-			image: blockImage,
+			x: 0,
+			y: canvas.height - floorPlatformImage.height,
+			image: floorPlatformImage,
 			block: true,
-			text: 5712 + xtPlatformImage.width + 175
 		}),
 		new Platform({
-			x: 6116 + 175,
-			y: canvas.height - xtPlatformImage.height,
-			image: blockImage,
-			block: true
-		}),
-		new Platform({
-			x: 6116 + 175 * 2,
-			y: canvas.height - xtPlatformImage.height,
-			image: blockImage,
-			block: true
-		}),
-		new Platform({
-			x: 6116 + 175 * 3,
-			y: canvas.height - xtPlatformImage.height - 100,
-			image: blockImage,
-			block: true
-		}),
-		new Platform({
-			x: 6116 + 175 * 4,
-			y: canvas.height - xtPlatformImage.height - 200,
-			image: blockTriImage,
-			block: true
-		}),
-		new Platform({
-			x: 6116 + 175 * 4 + blockTriImage.width,
-			y: canvas.height - xtPlatformImage.height - 200,
-			image: blockTriImage,
+			x: floorPlatformImage.width + gap,
+			y: canvas.height - floorPlatformImage.height,
+			image: floorPlatformImage,
 			block: true,
-			text: 6116 + 175 * 4 + blockTriImage.width
 		}),
 		new Platform({
-			x: 6968 + 300,
-			y: canvas.height - lgPlatformImage.height,
-			image: lgPlatformImage,
+			x: (floorPlatformImage.width * 2) + gap,
+			y: canvas.height - floorPlatformImage.height,
+			image: floorPlatformImage,
 			block: true,
-			text: 6968 + 300
-		})
+		}),
+		new Platform({
+			x: 1000,
+			y: canvas.height - cubicleOneImage.height - floor,
+			image: cubicleOneImage,
+			block: false,
+		}),
+		new Platform({
+			x:1000 + cubicleOneImage.width - 10,
+			y: canvas.height - cubicleTwoImage.height - floor,
+			image: cubicleTwoImage,
+			block: false,
+		}),
+		// new Platform({
+		// 	x: 908 + 100,
+		// 	y: 300,
+		// 	image: blockTriImage,
+		// 	block: true
+		// }),
+		// new Platform({
+		// 	x: 908 + 100 + blockImage.width,
+		// 	y: 100,
+		// 	image: blockImage,
+		// 	block: true
+		// }),
+		
+		
 	];
 
 	gsap.ticker.add(updatePositions);
 
 	scrollOffset = 0;
-
-	const platformsMap = [
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg',
-		'lg'
-		// 'gap',
-		// 'lg',
-		// 'gap',
-		// 'gap',
-		// 'lg',
-		// 'gap',
-		// 't',
-		// 'gap',
-		// 'xt',
-		// 'gap',
-		// 'xt',
-		// 'gap',
-		// 'gap',
-		// 'xt'
-	];
-
-	let platformDistance = 0;
-
-	platformsMap.forEach((symbol) => {
-		switch (symbol) {
-			case 'lg':
-				platforms.push(
-					new Platform({
-						x: platformDistance,
-						y: canvas.height - lgPlatformImage.height,
-						image: lgPlatformImage,
-						block: true,
-						text: platformDistance
-					})
-				);
-
-				platformDistance += lgPlatformImage.width - 2;
-
-				break;
-
-			case 'gap':
-				platformDistance += 15;
-
-				break;
-
-			case 't':
-				platforms.push(
-					new Platform({
-						x: platformDistance,
-						y: canvas.height - tPlatformImage.height,
-						image: tPlatformImage,
-						block: true
-					})
-				);
-
-				platformDistance += tPlatformImage.width - 2;
-
-				break;
-
-			case 'xt':
-				platforms.push(
-					new Platform({
-						x: platformDistance,
-						y: canvas.height - xtPlatformImage.height,
-						image: xtPlatformImage,
-						block: true,
-						text: platformDistance
-					})
-				);
-
-				platformDistance += xtPlatformImage.width - 2;
-
-				break;
-		}
-	});
 }
 
 // this function runs constantly and checks the positioning of everything
@@ -819,9 +761,12 @@ function updatePositions() {
 
 	// scrolling code starts
 	let hitSide = false;
-	if (keys.right.pressed && player.position.x < 400) {
+	if (
+		keys.right.pressed &&
+		(player.position.x < 400 || (scrollOffset >= scrollMax && player.position.x < canvas.width - player.width))
+	) {
 		player.velocity.x = player.speed;
-	} else if (
+	}else if (
 		(keys.left.pressed && player.position.x > 100) ||
 		(keys.left.pressed && scrollOffset === 0 && player.position.x > 0)
 	) {
@@ -830,7 +775,8 @@ function updatePositions() {
 		player.velocity.x = 0;
 
 		// scrolling code
-		if (keys.right.pressed) {
+		console.log(scrollOffset, scrollMax)
+		if (keys.right.pressed && scrollOffset < scrollMax) {
 			for (let i = 0; i < platforms.length; i++) {
 				const platform = platforms[i];
 				platform.velocity.x = -player.speed;
@@ -931,7 +877,7 @@ function updatePositions() {
 				});
 
 				if (platform.isPrinter && admin.status > 0) {
-					platform.print(paperImage);
+					platform.print();
 					admin.complete();
 					player.damage('-1 burnout');
 					energy.zap(10);
