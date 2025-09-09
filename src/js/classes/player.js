@@ -107,6 +107,15 @@ export class Player {
 				this.height
 			);
 		} else {
+			// bounding box
+			// this.c.fillStyle = this.color;
+			// this.c.fillRect(
+			// 	this.position.x,
+			// 	this.position.y,
+			// 	this.width,
+			// 	this.height
+			// );
+
 			this.c.drawImage(
 				this.currentSprite,
 				this.currentCropWidth * this.frames,
