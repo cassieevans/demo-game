@@ -1,9 +1,15 @@
-import gsap from 'gsap';
 import { createImage, createImageAsync } from '../utils/images.js';
 
 let spriteTrello = new URL('../../img/trello.png', import.meta.url);
 
-import { gravity, showSprites } from '../constants.js';
+import { gravity, showSprites, mute } from '../constants.js';
+import { trellos } from '../canvas.js';
+
+import { audio } from '../audio.js';
+
+import gsap from 'gsap';
+import { Physics2DPlugin } from 'gsap/Physics2DPlugin';
+gsap.registerPlugin(Physics2DPlugin);
 
 export class Trello {
 	constructor({
@@ -20,11 +26,6 @@ export class Trello {
 		this.c = c;
 		this.canvas = canvas;
 		this.position = {
-			x: position.x,
-			y: position.y
-		};
-
-		this.fixedPosition = {
 			x: position.x,
 			y: position.y
 		};
@@ -51,8 +52,8 @@ export class Trello {
 	draw() {
 		this.c.save();
 
-		let drawX = this.isCompleted ? this.fixedPosition.x : this.position.x;
-		let drawY = this.isCompleted ? this.fixedPosition.y : this.position.y;
+		let drawX = this.position.x;
+		let drawY = this.position.y;
 
 		// Translate to the center of the image
 		this.c.translate(drawX + this.width / 2, drawY + this.height / 2);
@@ -61,7 +62,7 @@ export class Trello {
 		this.c.rotate(this.rotation);
 
 		if (!showSprites) {
-			this.c.fillStyle = 'yellow';
+			this.c.fillStyle = '#c95656';
 			this.c.fillRect(
 				-this.width / 2,
 				-this.height / 2,
@@ -100,27 +101,31 @@ export class Trello {
 		}
 	}
 
-	die(completedCount) {
+	die() {
 		if (this.isCompleted) return;
 		this.isCompleted = true;
 
-		console.log(80 * completedCount);
-
-		gsap.fromTo(
-			this.fixedPosition,
-			{
-				x: this.position.x,
-				y: this.position.y
-			},
-			{
-				x: window.innerWidth - this.width * 2,
-				y: 80 * completedCount, // adjust this based on number of trellos
-				ease: 'back.out'
+		let tl = gsap.timeline({
+			onStart: () => {
+				if (mute) return;
+				audio.squash.play();
 			}
-		);
-		gsap.to(this, {
+		});
+
+		tl.to(this.position, {
+			physics2D: {
+				velocity: 'random(500, 900)',
+				angle: 'random(-30,-80)',
+				gravity: 'random(1600, 2000)'
+			},
+			duration: 1.4,
+			delay: 'random(0, 0.1)',
+			ease: 'power2.out'
+		}).to(this, {
 			rotation: 2 * Math.PI,
-			ease: 'back.out'
+			duration: 1.4,
+			delay: 'random(0, 0.1)',
+			ease: 'power2.out'
 		});
 	}
 }

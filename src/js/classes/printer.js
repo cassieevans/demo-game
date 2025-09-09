@@ -10,7 +10,8 @@ import gsap from 'gsap';
 import { Physics2DPlugin } from 'gsap/Physics2DPlugin';
 gsap.registerPlugin(Physics2DPlugin);
 
-import { showSprites } from '../constants.js';
+import { showSprites, mute } from '../constants.js';
+import { audio } from '../audio.js';
 
 class Paper {
 	constructor({ c, x, y, width, height, scale }) {
@@ -33,15 +34,7 @@ class Paper {
 		// Rotate around center
 		this.c.rotate(this.rotation);
 
-		if (!showSprites) {
-			this.c.fillStyle = 'yellow';
-			this.c.fillRect(
-				-this.width / 2,
-				-this.height / 2,
-				this.width * this.scale,
-				this.height * this.scale
-			);
-		} else {
+		if (showSprites) {
 			this.c.drawImage(
 				this.image,
 				-this.width / 2,
@@ -85,15 +78,7 @@ export class Printer {
 		const overlapTop = 20;
 		const overlapRight = 30;
 
-		if (!showSprites) {
-			this.c.fillStyle = 'yellow';
-			this.c.fillRect(
-				this.position.x,
-				this.position.y,
-				this.width,
-				this.height
-			);
-		} else {
+		if (showSprites) {
 			this.c.drawImage(
 				this.image,
 				0,
@@ -119,7 +104,6 @@ export class Printer {
 
 	print(paperImage) {
 		const numberOfPapers = 8;
-		console.log('print');
 
 		for (let i = 0; i < numberOfPapers; i++) {
 			const paper = new Paper({
@@ -147,6 +131,10 @@ export class Printer {
 				ease: 'power2.out',
 				onComplete: () => {
 					this.papers = this.papers.filter((p) => p !== paper);
+				},
+				onStart: () => {
+					if (mute) return;
+					audio.print.play();
 				}
 			});
 		}

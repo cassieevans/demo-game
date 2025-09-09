@@ -6,7 +6,7 @@ let elevatorImage = createImage(spriteElevator);
 
 import { gsap } from 'gsap';
 
-import { showSprites } from '../constants.js';
+import { showSprites, mute } from '../constants.js';
 
 export class Elevator {
 	constructor({ c, x, y, block, text, player }) {
@@ -24,7 +24,7 @@ export class Elevator {
 		this.image = elevatorImage;
 
 		this.totalFrames = 5;
-		this.currentFrame = 5;
+		this.currentFrame = 4;
 
 		this.frameWidth = this.image.width / this.totalFrames;
 
@@ -38,25 +38,17 @@ export class Elevator {
 	}
 
 	draw() {
-		if (!showSprites) {
-			this.c.fillStyle = 'red';
-			this.c.fillRect(
+		if (showSprites) {
+			this.c.drawImage(
+				this.image,
+				this.currentFrame * this.frameWidth,
+				0,
+				this.frameWidth,
+				this.image.height,
 				this.position.x,
 				this.position.y,
 				this.width,
 				this.height
-			);
-		} else {
-			this.c.drawImage(
-				this.image,
-				this.currentFrame * this.frameWidth, // Source X (which frame to draw)
-				0, // Source Y (top of sprite sheet)
-				this.frameWidth, // Source width (one frame)
-				this.image.height, // Source height (entire height)
-				this.position.x, // Destination X
-				this.position.y, // Destination Y
-				this.width, // Destination width (scaled if needed)
-				this.height // Destination height
 			);
 		}
 	}
@@ -66,13 +58,15 @@ export class Elevator {
 	}
 
 	open() {
-		this.frames = 0;
-
 		this.anim = gsap.to(this, {
 			currentFrame: 0,
 			duration: 0.8,
-			ease: 'steps(5)',
-			onComplete: () => audio.start.play()
+			ease: 'steps(4)',
+			delay: 1,
+			onStart: () => {
+				if (mute) return;
+				audio.start.play();
+			}
 		});
 	}
 }

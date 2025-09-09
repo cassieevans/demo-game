@@ -2,12 +2,11 @@ import gsap from 'gsap';
 
 export class AdminBar {
 	constructor() {
-		this.status = 50;
-
 		this.DOM = {};
 		this.DOM.tasks = document.querySelectorAll('.admin-tasks img');
 
-		this.set();
+		this.status = this.DOM.tasks.length;
+
 		this.progress = gsap.fromTo(
 			this.DOM.tasks,
 			{
@@ -24,31 +23,23 @@ export class AdminBar {
 				ease: 'none'
 			}
 		);
-
-		console.log('AdminBar initialized', this);
-		this.set();
+		this.set(0.01);
 	}
 
-	set() {
+	set(duration = 0.3) {
 		gsap.to(this.progress, {
-			progress: this.status / 100
+			progress: this.status / this.DOM.tasks.length,
+			duration: duration,
+			ease: 'none'
 		});
 	}
 
-	complete() {
-		console.log(this.status);
-		if (this.status === 0) return;
-		this.status -= 10;
+	update(amount) {
+		if (this.status === 0 || this.status > this.DOM.tasks.length) return;
 
-		if (this.status === 0) {
-			console.log('DONE');
-		}
+		let newStatus = (this.status += amount);
+		this.status = newStatus;
 
-		this.set();
-	}
-
-	create() {
-		this.status = 100;
 		this.set();
 	}
 }

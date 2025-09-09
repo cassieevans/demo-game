@@ -1,8 +1,10 @@
 import gsap from 'gsap';
+import { game, lose } from '../canvas.js';
+import { energy } from '../constants.js';
 
 export class EnergyBar {
 	constructor(player) {
-		this.status = 70;
+		this.status = energy;
 
 		this.DOM = {};
 		this.DOM.bar = document.querySelector('.energy-progress');
@@ -36,30 +38,20 @@ export class EnergyBar {
 		});
 	}
 
-	add(amount = 10) {
-		if (this.status === 100) return;
-		console.log('energy full');
-		this.status += amount;
+	update(amount) {
+		if (this.status === 0 || this.status > 100) return;
 
-		if (this.status === 100) {
-			console.log('DONE');
-		}
+		const clamp = gsap.utils.clamp(0, 100);
+		let newStatus = clamp((this.status += amount));
+		this.status = newStatus;
 
 		this.set();
-	}
 
-	zap(amount = 5) {
-		if (this.status === 0) return;
-
-		console.log('amount', this.status);
-
-		this.status -= amount;
-		if (this.status === 0) {
-			console.log('energy gone DEAD');
-			this.player.die();
+		if (this.status <= 0) {
+			game.disableUserInput = true;
+			this.player.setState('death', null, { override: true });
+			gsap.delayedCall(2, () => lose());
 			return;
 		}
-
-		this.set();
 	}
 }

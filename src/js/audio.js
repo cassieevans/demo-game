@@ -1,68 +1,54 @@
 import { Howl } from 'howler';
-import audioCompleteLevel from '../audio/audioCompleteLevel.mp3';
-import audioDescend from '../audio/audioDescend.mp3';
-import audioDie from '../audio/audioDie.mp3';
-import audioFireworkBurst from '../audio/audioFireworkBurst.mp3';
-import audioFireworkWhistle from '../audio/audioFireworkWhistle.mp3';
-import audioGameOver from '../audio/audioGameOver.mp3';
-import audioJump from '../audio/audioJump.mp3';
-import audioLosePowerUp from '../audio/audioLosePowerUp.mp3';
-import audioMusicLevel1 from '../audio/audioMusicLevel1.mp3';
-import audioObtainPowerUp from '../audio/audioWinLevel.mp3';
-import audioGoombaSquash from '../audio/audioGoombaSquash.mp3';
 
+import audioDie from '../audio/audioDie.mp3';
+import audioSquash from '../audio/audioSquash.mp3';
+import audioBg from '../audio/bg.wav';
+import audioPowerUp from '../audio/powerUp.mp3';
 import audioDing from '../audio/elevator.mp3';
+import audioOuch from '../audio/ouch.mp3';
+import audioCoffee from '../audio/coffee.mp3';
+import audioType from '../audio/typing.mp3';
+import audioPrint from '../audio/printer.mp3';
+
+import { mute } from './constants.js';
 
 export const audio = {
 	start: new Howl({
 		src: [audioDing],
+		volume: 0.3
+	}),
+	die: new Howl({
+		src: [audioDie],
 		volume: 0.1
+	}),
+	powerUp: new Howl({
+		src: [audioPowerUp],
+		volume: 0.4
+	}),
+	squash: new Howl({
+		src: [audioSquash],
+		volume: 0.1
+	}),
+	damage: new Howl({
+		src: [audioOuch],
+		volume: 0.4
+	}),
+	drink: new Howl({
+		src: [audioCoffee],
+		volume: 0.8
+	}),
+	type: new Howl({
+		src: [audioType],
+		volume: 0.8
+	}),
+	print: new Howl({
+		src: [audioPrint],
+		volume: 0.3
 	})
-	// completeLevel: new Howl({
-	// 	src: [audioCompleteLevel],
-	// 	volume: 0.1
-	// }),
-	// descend: new Howl({
-	// 	src: [audioDescend],
-	// 	volume: 0.1
-	// }),
-	// die: new Howl({
-	// 	src: [audioDie],
-	// 	volume: 0.1
-	// }),
-	// fireworkBurst: new Howl({
-	// 	src: [audioFireworkBurst],
-	// 	volume: 0.1
-	// }),
-
-	// fireworkWhistle: new Howl({
-	// 	src: [audioFireworkWhistle],
-	// 	volume: 0.1
-	// }),
-	// gameOver: new Howl({
-	// 	src: [audioGameOver],
-	// 	volume: 0.1
-	// }),
-	// jump: new Howl({
-	// 	src: [audioJump],
-	// 	volume: 0.1
-	// }),
-	// losePowerUp: new Howl({
-	// 	src: [audioLosePowerUp],
-	// 	volume: 0.1
-	// }),
 	// musicLevel1: new Howl({
-	// 	src: [audioMusicLevel1],
-	// 	volume: 0.01,
+	// 	src: [audioBg],
+	// 	volume: 0.1,
 	// 	loop: true,
-	// 	autoplay: true
-	// }),
-	// obtainPowerUp: new Howl({
-	// 	src: [audioObtainPowerUp],
-	// 	volume: 0.1
-	// }),
-	// goombaSquash: new Howl({
-	// 	src: [audioGoombaSquash],
-	// 	volume: 0.1
+	// 	autoplay: mute ? false : true
 	// })
 };

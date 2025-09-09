@@ -38,15 +38,17 @@ body {
     font-style: normal;
 }
 
-.intro {
-    display: none;
+.intro,
+canvas,
+.stats .bar {
+    opacity: 0;
 }
 
 .intro-text {
     display: block;
     font-size: 30vw;
     position: fixed;
-    top: 15vh;
+    top: 5vh;
     width: 100%;
     text-align: center;
     margin: 0;
@@ -54,7 +56,8 @@ body {
     z-index: 3;
 }
 
-.intro-text span {
+.light,
+.dark {
     display: block;
     position: absolute;
     top: 1rem;
@@ -62,14 +65,14 @@ body {
     z-index: 999;
 }
 
-.intro-text span:last-child {
+.light {
     background: linear-gradient(0deg, #D5E0E5, #D0D0D0);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     z-index: 2;
 }
 
-.intro-text span:first-child {
+.dark {
     color: var(--dark);
     transform: translate(1vw, 1vw);
     z-index: 1;
@@ -85,6 +88,7 @@ body {
     height: 200px;
     opacity: 0.6;
     z-index: 1;
+    pointer-events: none;
 }
 
 .bg-bottom {
@@ -97,6 +101,7 @@ body {
     width: 100vw;
     height: 100px;
     z-index: 1;
+    pointer-events: none;
 }
 
 .desk {
@@ -110,15 +115,16 @@ body {
     width: 200vw;
     height: 200px;
     z-index: 2;
+    pointer-events: none;
 }
 
 .intro-computer {
     position: fixed;
     left: 50%;
-    bottom: 50px;
+    bottom: 0;
     transform: translateX(-50%);
-    z-index: 4;
-    width: 33%;
+    z-index: 999;
+    width: 40%;
 }
 
 .intro-computer:before {
@@ -130,32 +136,27 @@ body {
     top: 5%;
     left: 8%;
     z-index: -1;
+    pointer-events: none;
 }
 
 .intro-computer img {
     width: 100%;
+    pointer-events: none;
 }
 
-.intro-computer p {
+.text-cont {
     position: absolute;
-    width: 40%;
-    top: 18%;
-    left: 30%;
+    width: 72%;
+    height: 46%;
+    top: 5%;
+    left: 12%;
     text-align: center;
     font-size: 2vw;
     color: var(--dark);
-
-}
-
-.intro:after {
-    content: "";
-    position: fixed;
-    width: calc(100% - 6rem);
-    height: calc(100% - 6rem);
-    left: 3rem;
-    top: 3rem;
-    outline: 10px var(--light) solid;
-    z-index: 999;
+    text-anchor: start;
+    letter-spacing: -0.2;
+    z-index: -1;
+    line-height: 1.2
 }
 
 .stats {
@@ -184,12 +185,47 @@ body {
     margin: 0;
 }
 
-.admin-tasks {
+.tasks {
     display: flex;
     padding-left: 0.7rem;
 }
 
-.admin-tasks img {
+.tasks img {
     width: 45px;
     image-rendering: pixelated;
+}
+
+.admin-tasks img {
+    opacity: 0;
+}
+
+#grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+}
+
+canvas {
+    pointer-events: none;
+}
+
+.button {
+    position: absolute;
+    bottom: 49%;
+    left: 50%;
+    transform: translateX(-58%);
+    padding: 0.75rem;
+    border-radius: 2px;
+    background-color: #d5e0e5;
+    font-family: inherit;
+    z-index: 999;
+    cursor: pointer;
+}
+
+.trello-tasks img:first-child {
+    display: none
 }

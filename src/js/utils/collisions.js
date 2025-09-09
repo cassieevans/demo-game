@@ -95,3 +95,27 @@ export function objectsTouch({ object1, object2 }) {
 		object1.position.y <= object2.position.y + object2.height
 	);
 }
+
+export function collisionLeftOrRight({ object1, object2 }) {
+	const o1 = object1;
+	const o2 = object2;
+
+	// AABB collision check
+	const isColliding =
+		o1.position.x < o2.position.x + o2.width &&
+		o1.position.x + o1.width > o2.position.x &&
+		o1.position.y < o2.position.y + o2.height &&
+		o1.position.y + o1.height > o2.position.y;
+
+	if (!isColliding) return null;
+
+	// Check horizontal overlap only
+	const fromLeft = Math.abs(o1.position.x + o1.width - o2.position.x);
+	const fromRight = Math.abs(o2.position.x + o2.width - o1.position.x);
+
+	if (fromLeft < fromRight) {
+		return 'left';
+	} else {
+		return 'right';
+	}
+}

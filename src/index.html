@@ -15,15 +15,16 @@
 	<body>
 		<div class="intro">
 			<h1 class="intro-text">
-				<span>BTO</span>
-				<span>BTO</span>
+				<span class="dark">BTO</span>
+				<span class="light">BTO</span>
 			</h1>
 			<div class="bg"></div>
 			<div class="desk"></div>
 			<div class="bg-bottom"></div>
 
 			<div class="intro-computer">
-				<p>back to the office.</p>
+				<p class="text-cont"><span id="text"></span><span id="cursor">|</span></p>
+				<button class="button">REPLY TO EMAIL</button>
 				<img src="./img/computer.png" alt="" />
 			</div>
 		</div>
@@ -2999,13 +3000,8 @@
 				</svg>
 			</div>
 			<div class="bar admin">
-				<p>admin</p>
-				<div class="admin-tasks">
-					<img src="./img/paper.png" alt="" />
-					<img src="./img/paper.png" alt="" />
-					<img src="./img/paper.png" alt="" />
-					<img src="./img/paper.png" alt="" />
-					<img src="./img/paper.png" alt="" />
+				<p>work</p>
+				<div class="admin-tasks tasks">
 					<img src="./img/paper.png" alt="" />
 					<img src="./img/paper.png" alt="" />
 					<img src="./img/paper.png" alt="" />
@@ -3013,9 +3009,15 @@
 					<img src="./img/paper.png" alt="" />
 				</div>
 			</div>
+			<div class="bar trellos">
+				<p>tickets</p>
+				<div class="trello-tasks tasks">
+					<img src="./img/trello.png" alt="" />
+				</div>
+			</div>
 		</div>
 
-		<canvas></canvas>
-		<script type="module" src="./js/canvas.js"></script>
-	</body>
+		<canvas class="canvas"></canvas>
+		<script type="module" src="./js/intro.js"></script>
+		<svg id="grid"></svg>
 </html>
