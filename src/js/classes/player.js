@@ -19,7 +19,7 @@ import { floatingTexts, FloatingText } from '../classes/floatingText.js';
 
 import gsap from 'gsap';
 
-import { showSprites, gravity, mute } from '../constants.js';
+import { showSprites, gravity, mute, showPlayer } from '../constants.js';
 import { keys, coffee, game, lose } from '../canvas.js';
 
 import { audio } from '../audio.js';
@@ -98,7 +98,7 @@ export class Player {
 
 		const drawY = this.position.y - this.image.height + this.height * 1.5;
 
-		if (!showSprites) {
+		if (!showPlayer) {
 			this.c.fillStyle = this.color;
 			this.c.fillRect(
 				this.position.x,
@@ -204,15 +204,16 @@ export class Player {
 
 		this.frames = 0;
 
-		this.anim = gsap.to(this, {
-			frames: 7,
-			duration: 0.5,
-			ease: 'steps(7)',
-			repeat: -1
-		});
+		// this.anim = gsap.to(this, {
+		// 	frames: 7,
+		// 	duration: 0.5,
+		// 	ease: 'steps(7)',
+		// 	repeat: -1
+		// });
 	}
 
 	idle() {
+		// show spritesheet
 		this.jumpCount = 0;
 		this.frames = 0;
 
@@ -220,13 +221,13 @@ export class Player {
 			? this.sprites.idle.left
 			: this.sprites.idle.right;
 
-		this.anim = gsap.to(this, {
-			frames: 5,
-			duration: 1,
-			ease: 'steps(5)',
-			repeat: -1,
-			yoyo: true
-		});
+		// this.anim = gsap.to(this, {
+		// 	frames: 5,
+		// 	duration: 1,
+		// 	ease: 'steps(5)',
+		// 	repeat: -1,
+		// 	yoyo: true
+		// });
 	}
 
 	land() {

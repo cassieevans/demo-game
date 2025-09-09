@@ -23,7 +23,6 @@ import {
 	collisionTop,
 	collisionSide,
 	collisionLeftOrRight,
-	isOnTopOfPlatformCircle,
 	hitBottomOfPlatform,
 	hitSideOfPlatform,
 	objectsTouch
@@ -81,7 +80,7 @@ async function init() {
 	player = new Player({
 		c,
 		canvas,
-		y: canvas.height - floor - 400 // little drop on load
+		y: canvas.height - floor - 400
 	});
 
 	keys = {
@@ -141,21 +140,21 @@ async function init() {
 		);
 	}
 
-	if (power !== 'coworker') {
-		powerUps = [
-			new PowerUp({
-				c,
-				canvas,
-				position: {
-					x: 1600,
-					y: canvas.height - 700
-				},
-				energy,
-				admin,
-				player
-			})
-		];
-	}
+	// if (power !== 'coworker') {
+	// 	powerUps = [
+	// 		new PowerUp({
+	// 			c,
+	// 			canvas,
+	// 			position: {
+	// 				x: 1600,
+	// 				y: canvas.height - 700
+	// 			},
+	// 			energy,
+	// 			admin,
+	// 			player
+	// 		})
+	// 	];
+	// }
 
 	// printer = new Printer({
 	// 	c,
@@ -300,6 +299,7 @@ async function init() {
 
 // Here be dragons!
 function updatePositions() {
+	// clear canvas
 	c.fillStyle = '#8aa1a4';
 	c.fillRect(0, 0, canvas.width, canvas.height);
 
