@@ -85,27 +85,27 @@ export class PowerUp {
 
 		// this.sparkleEmitter.stop();
 
-		gsap.to(this, {
-			scale: 0,
-			rotation: 600,
-			ease: 'back.in',
-			duration: 1,
-			onComplete: () => {
-				this.admin.update(-2); // remove two admin tasks
-				this.energy.update(100); //fill up energy
-			},
-			overwrite: true
-		});
+		// gsap.to(this, {
+		// 	scale: 0,
+		// 	rotation: 600,
+		// 	ease: 'back.in',
+		// 	duration: 1,
+		// 	onComplete: () => {
+		// 		this.admin.update(-2); // remove two admin tasks
+		// 		this.energy.update(100); //fill up energy
+		// 	},
+		// 	overwrite: true
+		// });
 
-		floatingTexts.push(
-			new FloatingText({
-				c: this.c,
-				x: this.position.x,
-				y: this.position.y + 200,
-				text: '+1 powerup collected',
-				color: 'teal' // teal, red
-			})
-		);
+		// floatingTexts.push(
+		// 	new FloatingText({
+		// 		c: this.c,
+		// 		x: this.position.x,
+		// 		y: this.position.y + 200,
+		// 		text: '+1 powerup collected',
+		// 		color: 'teal' // teal, red
+		// 	})
+		// );
 
 		if (!mute) {
 			audio.powerUp.play();

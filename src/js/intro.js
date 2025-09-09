@@ -127,16 +127,6 @@ export function playIntro() {
 				amount: 0.5
 			},
 			onComplete: () => {
-				console.log('onComplete');
-				if (showSprites) {
-					console.log('showsprites');
-					gsap.to('.stats .bar', {
-						opacity: 1,
-						delay: 1,
-						stagger: 0.1,
-						x: 10
-					});
-				}
 				gsap.to('.canvas', { opacity: 1 });
 
 				gsap.set('.intro', {

@@ -106,37 +106,26 @@ export class Printer {
 		const numberOfPapers = 8;
 
 		for (let i = 0; i < numberOfPapers; i++) {
-			const paper = new Paper({
-				c: this.c,
-				x: this.position.x + 150,
-				y: this.position.y + 50,
-				image: paperImage,
-				width: 90,
-				height: 90,
-				scale: gsap.utils.random(0.2, 0.5)
-			});
-
-			this.papers.push(paper);
-
-			gsap.to(paper, {
-				rotation: 'random(1, 2)',
-				physics2D: {
-					velocity: 'random(500, 900)',
-					angle: 'random(-30,-80)',
-					gravity: 'random(1600, 2000)'
-				},
-				scale: 1,
-				duration: 1.4,
-				delay: 'random(0, 0.1)',
-				ease: 'power2.out',
-				onComplete: () => {
-					this.papers = this.papers.filter((p) => p !== paper);
-				},
-				onStart: () => {
-					if (mute) return;
-					audio.print.play();
-				}
-			});
+			// const paper = new Paper({
+			// 	c: this.c,
+			// 	x: this.position.x + 150,
+			// 	y: this.position.y + 50,
+			// 	image: paperImage,
+			// 	width: 90,
+			// 	height: 90,
+			// 	scale: gsap.utils.random(0.2, 0.5)
+			// });
+			// this.papers.push(paper);
+			// rotation, physics2D
+			// gsap.to(paper, {
+			// 	onComplete: () => {
+			// 		this.papers = this.papers.filter((p) => p !== paper);
+			// 	},
+			// 	onStart: () => {
+			// 		if (mute) return;
+			// 		audio.print.play();
+			// 	}
+			// });
 		}
 	}
 }
