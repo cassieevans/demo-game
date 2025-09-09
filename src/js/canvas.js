@@ -41,7 +41,8 @@ import {
 	scrollMax,
 	trelloCount,
 	enemyFrequency,
-	power
+	power,
+	showStats
 } from './constants.js';
 
 const canvas = document.querySelector('canvas');
@@ -140,13 +141,14 @@ async function init() {
 		);
 	}
 
+	// POWERUPS
 	// if (power !== 'coworker') {
 	// 	powerUps = [
 	// 		new PowerUp({
 	// 			c,
 	// 			canvas,
 	// 			position: {
-	// 				x: 1600,
+	// 				x: 3600,
 	// 				y: canvas.height - 700
 	// 			},
 	// 			energy,
@@ -155,14 +157,6 @@ async function init() {
 	// 		})
 	// 	];
 	// }
-
-	// printer = new Printer({
-	// 	c,
-	// 	x: 2000,
-	// 	y: canvas.height - floor,
-	// 	block: false,
-	// 	text: 'printer'
-	// });
 
 	// if (power == 'coworker') {
 	// 	coworker = new Coworker({
@@ -180,6 +174,14 @@ async function init() {
 	// 		admin
 	// 	});
 	// }
+
+	// printer = new Printer({
+	// 	c,
+	// 	x: 2000,
+	// 	y: canvas.height - floor,
+	// 	block: false,
+	// 	text: 'printer'
+	// });
 
 	// desk = new Desk({
 	// 	c,
@@ -291,6 +293,10 @@ async function init() {
 	// 	);
 	// }
 	// setInterval(spawnEnemy, enemyFrequency * 1000);
+
+	if (showStats) {
+		gsap.set('.stats .bar', { autoAlpha: 1 });
+	}
 
 	gsap.ticker.add(updatePositions);
 
