@@ -105,27 +105,18 @@ export class Trello {
 		if (this.isCompleted) return;
 		this.isCompleted = true;
 
-		let tl = gsap.timeline({
+		gsap.to(this.position, {
+			physics2D: {
+				velocity: 'random(500, 1000)',
+				angle: 'random([-30, 240])',
+				gravity: 'random(1000, 2000)'
+			},
+			duration: 1.4,
+			ease: 'power2.in',
 			onStart: () => {
 				if (mute) return;
 				audio.squash.play();
 			}
-		});
-
-		tl.to(this.position, {
-			physics2D: {
-				velocity: 'random(500, 900)',
-				angle: 'random(-30,-80)',
-				gravity: 'random(1600, 2000)'
-			},
-			duration: 1.4,
-			delay: 'random(0, 0.1)',
-			ease: 'power2.out'
-		}).to(this, {
-			rotation: 2 * Math.PI,
-			duration: 1.4,
-			delay: 'random(0, 0.1)',
-			ease: 'power2.out'
 		});
 	}
 }
