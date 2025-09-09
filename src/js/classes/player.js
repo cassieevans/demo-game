@@ -277,15 +277,17 @@ export class Player {
 			}
 		});
 
-		floatingTexts.push(
-			new FloatingText({
-				c: this.c,
-				x: this.position.x,
-				y: this.position.y,
-				text: text,
-				color: '#e03838'
-			})
-		);
+		if (showPlayer) {
+			floatingTexts.push(
+				new FloatingText({
+					c: this.c,
+					x: this.position.x,
+					y: this.position.y,
+					text: text,
+					color: '#e03838'
+				})
+			);
+		}
 	}
 
 	drink() {
