@@ -3,6 +3,7 @@ export const floor = 30;
 export const scrollMax = 5000;
 export const showSprites = false;
 export const showPlayer = false;
+export const showStats = false;
 export const intro = false;
 export const mute = true;
 
