@@ -106,6 +106,7 @@ export class Trello {
 		this.isCompleted = true;
 
 		gsap.to(this.position, {
+			// Cassie copy this
 			physics2D: {
 				velocity: 'random(500, 1000)',
 				angle: 'random([-30, 240])',

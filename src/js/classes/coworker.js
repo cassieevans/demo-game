@@ -6,7 +6,8 @@ let spriteWalkLeft = new URL('../../img/walk-left.png', import.meta.url);
 let spriteTalkRight = new URL('../../img/talk-right.png', import.meta.url);
 let spriteTalkLeft = new URL('../../img/talk-left.png', import.meta.url);
 
-import { gravity, showSprites } from '../constants.js';
+import { gravity, showSprites, mute } from '../constants.js';
+import { audio } from '../audio.js';
 
 import gsap from 'gsap';
 
@@ -17,7 +18,7 @@ export class Coworker {
 		position,
 		velocity,
 		distance = {
-			limit: 300,
+			limit: 700,
 			traveled: 0
 		},
 		energy,
@@ -67,6 +68,20 @@ export class Coworker {
 		this.currentCropWidth = 384;
 
 		this.walk();
+		this.firstSpeaker;
+
+		this.clips = [
+			audio.speaker1,
+			audio.speaker2,
+			audio.speaker3,
+			audio.speaker4,
+			audio.speaker5,
+			audio.speaker6,
+			audio.speaker7,
+			audio.speaker8,
+			audio.speaker9,
+			audio.speaker10
+		];
 	}
 
 	draw() {
@@ -176,12 +191,24 @@ export class Coworker {
 			frames: 5,
 			duration: 0.8,
 			ease: 'steps(5)',
-			repeat: 6,
+			repeat: 2,
 			onComplete: () => {
 				this.setState('walk', this.direction);
+				this.canChat = true;
 
-				this.energy.update(-20);
-				this.admin.update(-1);
+				// this.energy.update(+20);
+				// this.admin.update(-1);
+			},
+			onStart: () => {
+				if (mute) return;
+
+				if (this.firstSpeaker) {
+					this.firstSpeaker = false;
+					this.clips[0].play();
+				} else {
+					let speaker = gsap.utils.random(this.clips);
+					speaker.play();
+				}
 			}
 		});
 	}

@@ -130,11 +130,11 @@ async function init() {
 					y: 100
 				},
 				velocity: {
-					x: gsap.utils.random(-0.6, 0.6),
+					x: gsap.utils.random([-0.5, 0.5]),
 					y: 0
 				},
 				distance: {
-					limit: 1000,
+					limit: 500,
 					traveled: 0
 				}
 			})
@@ -159,20 +159,20 @@ async function init() {
 	// }
 
 	// if (power == 'coworker') {
-	// 	coworker = new Coworker({
-	// 		c,
-	// 		canvas,
-	// 		position: {
-	// 			x: 3800,
-	// 			y: canvas.height - floor - 200
-	// 		},
-	// 		velocity: {
-	// 			x: 3,
-	// 			y: 0
-	// 		},
-	// 		energy,
-	// 		admin
-	// 	});
+	// coworker = new Coworker({
+	// 	c,
+	// 	canvas,
+	// 	position: {
+	// 		x: 3900,
+	// 		y: canvas.height - floor - 200
+	// 	},
+	// 	velocity: {
+	// 		x: 1,
+	// 		y: 0
+	// 	},
+	// 	energy,
+	// 	admin
+	// });
 	// }
 
 	// printer = new Printer({
