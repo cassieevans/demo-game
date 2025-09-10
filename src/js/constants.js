@@ -5,7 +5,7 @@ export const showSprites = false;
 export const showPlayer = false;
 export const showStats = false;
 export const intro = false;
-export const mute = false;
+export const mute = true;
 
 export const trelloCount = 0;
 export const enemy = 'date'; // date, ai, bug
