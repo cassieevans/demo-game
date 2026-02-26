@@ -25,6 +25,7 @@ export class Trello {
 	}) {
 		this.c = c;
 		this.canvas = canvas;
+		this.opacity = 1;
 		this.position = {
 			x: position.x,
 			y: position.y
@@ -51,6 +52,8 @@ export class Trello {
 
 	draw() {
 		this.c.save();
+
+		this.c.globalAlpha = this.opacity; // <-- add this
 
 		let drawX = this.position.x;
 		let drawY = this.position.y;
@@ -107,7 +110,7 @@ export class Trello {
 
 		// gsap.to(this.position, {
 		// 	physics2D: {
-		// 		velocity: 'random(500, 1000)',
+		// 		velocity: 'random(400, 800)',
 		// 		angle: 'random([-40, 240])',
 		// 		gravity: 'random(1000, 2000)'
 		// 	},
@@ -122,6 +125,12 @@ export class Trello {
 		// gsap.to(this, {
 		// 	rotation: 'random([-6.28, 6.28])', // approximately -360° to 360° in radians
 		// 	duration: 1,
+		// 	ease: 'power2.out'
+		// });
+
+		// gsap.to(this, {
+		// 	opacity: 0,
+		// 	delay: 1,
 		// 	ease: 'power2.out'
 		// });
 	}
