@@ -232,8 +232,8 @@ export class Player {
 
 		// this.anim = gsap.to(this, {
 		// 	frames: 5,
-		// 	duration: 1,
-		// 	ease: 'steps(5)',
+		// 	duration: 10,
+		// 	ease: 'none', // steps(5)
 		// 	repeat: -1,
 		// 	yoyo: true
 		// });
