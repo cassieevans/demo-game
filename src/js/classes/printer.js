@@ -106,16 +106,17 @@ export class Printer {
 		const numberOfPapers = 8;
 
 		for (let i = 0; i < numberOfPapers; i++) {
-			// const paper = new Paper({
-			// 	c: this.c,
-			// 	x: this.position.x + 150,
-			// 	y: this.position.y,
-			// 	image: paperImage,
-			// 	width: 90,
-			// 	height: 90,
-			// 	scale: gsap.utils.random(0.5, 0.8)
-			// });
-			// this.papers.push(paper);
+			const paper = new Paper({
+				c: this.c,
+				x: this.position.x + 150,
+				y: this.position.y,
+				image: paperImage,
+				width: 90,
+				height: 90,
+				scale: gsap.utils.random(0.5, 0.8)
+			});
+			this.papers.push(paper);
+
 			// gsap.to(paper, {
 			// 	physics2D: {
 			// 		velocity: 'random(400, 700)',
