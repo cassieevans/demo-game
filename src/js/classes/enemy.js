@@ -29,7 +29,7 @@ export class Enemy {
 		if (enemy === 'date') {
 			this.image = createImage(spriteDatePicker);
 		}
-		if (enemy === 'bug') {
+		if (enemy === 'safari') {
 			this.image = createImage(spriteBug);
 		}
 	}
@@ -70,7 +70,7 @@ export class Enemy {
 
 		// Apply gravity if not at bottom
 		if (this.position.y + this.height < this.canvas.height + 100) {
-			this.velocity.y += 0.1;
+			this.velocity.y += 0.05;
 		} else {
 			this.velocity.y = 0; // Stop falling at bottom
 		}
