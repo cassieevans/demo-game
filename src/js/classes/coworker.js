@@ -194,13 +194,15 @@ export class Coworker {
 			repeat: 2,
 			onComplete: () => {
 				this.setState('walk', this.direction);
-				this.canChat = true;
+				gsap.delayedCall(1.2, () => (this.canChat = true));
 
-				// this.energy.update(+20);
-				// this.admin.update(-1);
+				this.energy.update(+20);
+				this.admin.update(-4);
 			},
 			onStart: () => {
 				if (mute) return;
+
+				console.log('play audio');
 
 				if (this.firstSpeaker) {
 					this.firstSpeaker = false;
