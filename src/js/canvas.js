@@ -141,7 +141,22 @@ async function init() {
 		);
 	}
 
-	// POWERUPS
+	// printer = new Printer({
+	// 	c,
+	// 	x: 2000,
+	// 	y: canvas.height - floor,
+	// 	block: false,
+	// 	text: 'printer'
+	// });
+
+	// coffee = new Coffee({
+	// 	c,
+	// 	x: 3200,
+	// 	y: canvas.height - floor,
+	// 	block: false
+	// });
+
+	// POWERUPS;
 	// if (power !== 'coworker') {
 	// 	powerUps = [
 	// 		new PowerUp({
@@ -159,52 +174,37 @@ async function init() {
 	// }
 
 	// if (power == 'coworker') {
-	// coworker = new Coworker({
-	// 	c,
-	// 	canvas,
-	// 	position: {
-	// 		x: 3900,
-	// 		y: canvas.height - floor - 200
-	// 	},
-	// 	velocity: {
-	// 		x: 1,
-	// 		y: 0
-	// 	},
-	// 	energy,
-	// 	admin
-	// });
+	// 	coworker = new Coworker({
+	// 		c,
+	// 		canvas,
+	// 		position: {
+	// 			x: 3900,
+	// 			y: canvas.height - floor - 200
+	// 		},
+	// 		velocity: {
+	// 			x: 1,
+	// 			y: 0
+	// 		},
+	// 		energy,
+	// 		admin
+	// 	});
 	// }
 
-	// printer = new Printer({
-	// 	c,
-	// 	x: 2000,
-	// 	y: canvas.height - floor,
-	// 	block: false,
-	// 	text: 'printer'
-	// });
+	desk = new Desk({
+		c,
+		x: 6000,
+		y: canvas.height - floor,
+		block: false,
+		text: 'desk'
+	});
 
-	// desk = new Desk({
-	// 	c,
-	// 	x: 6000,
-	// 	y: canvas.height - floor,
-	// 	block: false,
-	// 	text: 'desk'
-	// });
-
-	// coffee = new Coffee({
-	// 	c,
-	// 	x: 3200,
-	// 	y: canvas.height - floor,
-	// 	block: false
-	// });
-
-	// elevator = new Elevator({
-	// 	c,
-	// 	x: 100,
-	// 	y: canvas.height - floor,
-	// 	block: false,
-	// 	player
-	// });
+	elevator = new Elevator({
+		c,
+		x: 100,
+		y: canvas.height - floor,
+		block: false,
+		player
+	});
 
 	genericThings = [
 		new GenericThing({
@@ -284,6 +284,7 @@ async function init() {
 		})
 	];
 
+	// enemies
 	// function spawnEnemy() {
 	// 	enemies.push(
 	// 		new Enemy({
@@ -292,7 +293,7 @@ async function init() {
 	// 		})
 	// 	);
 	// }
-	// setInterval(spawnEnemy, enemyFrequency * 1000);
+	// setInterval(spawnEnemy, enemyFrequency * 600);
 
 	if (showStats) {
 		gsap.set('.stats .bar', { autoAlpha: 1 });
@@ -413,7 +414,7 @@ function updatePositions() {
 	let hitSide = false;
 	if (
 		keys.right.pressed &&
-		(player.position.x < 400 ||
+		(player.position.x < canvas.width * 0.5 ||
 			(scrollOffset >= scrollMax &&
 				player.position.x < canvas.width - player.width))
 	) {
