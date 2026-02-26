@@ -109,15 +109,21 @@ export class Printer {
 			// const paper = new Paper({
 			// 	c: this.c,
 			// 	x: this.position.x + 150,
-			// 	y: this.position.y + 50,
+			// 	y: this.position.y,
 			// 	image: paperImage,
 			// 	width: 90,
 			// 	height: 90,
-			// 	scale: gsap.utils.random(0.2, 0.5)
+			// 	scale: gsap.utils.random(0.5, 0.8)
 			// });
 			// this.papers.push(paper);
-			// rotation, physics2D
 			// gsap.to(paper, {
+			// 	physics2D: {
+			// 		velocity: 'random(400, 700)',
+			// 		angle: 'random(-10, -80)', // steeper upward angle
+			// 		gravity: 800 // lower gravity = longer hang time
+			// 	},
+			// 	duration: 10,
+			// 	scale: 1,
 			// 	onComplete: () => {
 			// 		this.papers = this.papers.filter((p) => p !== paper);
 			// 	},
