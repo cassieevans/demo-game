@@ -108,7 +108,7 @@ export class Trello {
 		// gsap.to(this.position, {
 		// 	physics2D: {
 		// 		velocity: 'random(500, 1000)',
-		// 		angle: 'random([-30, 240])',
+		// 		angle: 'random([-40, 240])',
 		// 		gravity: 'random(1000, 2000)'
 		// 	},
 		// 	duration: 1.4,
@@ -117,6 +117,12 @@ export class Trello {
 		// 		if (mute) return;
 		// 		audio.squash.play();
 		// 	}
+		// });
+
+		// gsap.to(this, {
+		// 	rotation: 'random([-6.28, 6.28])', // approximately -360° to 360° in radians
+		// 	duration: 1,
+		// 	ease: 'power2.out'
 		// });
 	}
 }
