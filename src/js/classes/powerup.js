@@ -9,7 +9,7 @@ import { SparkleEmitter } from '../classes/sparkleEmitter.js';
 
 import { createImage } from '../utils/images.js';
 
-let smashing = new URL('../../img/smashing.png', import.meta.url);
+let sotb = new URL('../../img/sotb.png', import.meta.url);
 let chatGPT = new URL('../../img/chat.png', import.meta.url);
 
 import { power, mute } from '../constants.js';
@@ -36,7 +36,7 @@ export class PowerUp {
 		this.scale = 1;
 
 		if (power === 'ticket') {
-			this.image = createImage(smashing);
+			this.image = createImage(sotb);
 		}
 		if (power === 'chatGPT') {
 			this.image = createImage(chatGPT);
@@ -44,12 +44,12 @@ export class PowerUp {
 
 		this.animate();
 
-		// this.sparkleEmitter = new SparkleEmitter({
-		// 	c: this.c,
-		// 	targetObject: this,
-		// 	color: power === 'ticket' ? '#d62828ff' : '#17ae72ff'
-		// });
-		// this.sparkleEmitter.start();
+		this.sparkleEmitter = new SparkleEmitter({
+			c: this.c,
+			targetObject: this,
+			color: power === 'ticket' ? '#C769B3' : '#17ae72ff'
+		});
+		this.sparkleEmitter.start();
 	}
 
 	draw() {
@@ -74,8 +74,8 @@ export class PowerUp {
 	}
 
 	update() {
-		// this.sparkleEmitter.update();
-		// this.sparkleEmitter.draw();
+		this.sparkleEmitter.update();
+		this.sparkleEmitter.draw();
 		this.draw();
 	}
 
@@ -83,29 +83,29 @@ export class PowerUp {
 		if (this.isCollecting) return;
 		this.isCollecting = true;
 
-		// this.sparkleEmitter.stop();
+		this.sparkleEmitter.stop();
 
-		// gsap.to(this, {
-		// 	scale: 0,
-		// 	rotation: 600,
-		// 	ease: 'back.in',
-		// 	duration: 1,
-		// 	onComplete: () => {
-		// 		this.admin.update(-2); // remove two admin tasks
-		// 		this.energy.update(100); //fill up energy
-		// 	},
-		// 	overwrite: true
-		// });
+		gsap.to(this, {
+			scale: 0,
+			rotation: 600,
+			ease: 'back.in',
+			duration: 1,
+			onComplete: () => {
+				this.admin.update(2); // -2/ 2
+				this.energy.update(100); // -50 100
+			},
+			overwrite: true
+		});
 
-		// floatingTexts.push(
-		// 	new FloatingText({
-		// 		c: this.c,
-		// 		x: this.position.x,
-		// 		y: this.position.y + 200,
-		// 		text: '+1 powerup collected',
-		// 		color: 'teal' // teal, red
-		// 	})
-		// );
+		floatingTexts.push(
+			new FloatingText({
+				c: this.c,
+				x: this.position.x,
+				y: this.position.y + 200,
+				text: '+1 powerup collected',
+				color: 'teal' // teal, red
+			})
+		);
 
 		if (!mute) {
 			audio.powerUp.play();
@@ -113,15 +113,15 @@ export class PowerUp {
 	}
 
 	animate() {
-		// CustomWiggle.create('myWiggle', { wiggles: 12, type: 'easeInOut' });
+		// CustomWiggle.create('myWiggle', { wiggles: 8, type: 'uniform' });
 		// gsap.to(this, {
-		// 	rotation: 0.2,
-		// 	scale: 0.9,
+		// 	rotation: 0.5,
+		// 	scale: 0.8,
 		// 	yoyo: true,
 		// 	ease: 'myWiggle',
-		// 	duration: 2,
+		// 	duration: 0.8,
 		// 	repeat: -1,
-		// 	repeatDelay: 2
+		// 	repeatDelay: 0.8
 		// });
 	}
 }
