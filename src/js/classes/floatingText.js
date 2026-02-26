@@ -40,7 +40,7 @@ export class FloatingText {
 	draw() {
 		this.c.save();
 		this.c.globalAlpha = this.opacity;
-		this.c.font = '24px PixelFlicker';
+		this.c.font = '35px PixelFlicker';
 		this.c.fillStyle = this.color;
 		this.c.fillText(this.text, this.x, this.y);
 		this.c.restore();
