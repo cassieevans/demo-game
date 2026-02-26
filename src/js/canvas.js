@@ -39,7 +39,7 @@ import {
 	floor,
 	showSprites,
 	scrollMax,
-	trelloCount,
+	taskCount,
 	enemyFrequency,
 	power,
 	showStats
@@ -120,7 +120,7 @@ async function init() {
 	let cubicleOneImage = await createImageAsync(cubicleOne);
 	let cubicleTwoImage = await createImageAsync(cubicleTwo);
 
-	for (let i = 0; i < trelloCount; i++) {
+	for (let i = 0; i < taskCount; i++) {
 		trellos.push(
 			new Trello({
 				c,
