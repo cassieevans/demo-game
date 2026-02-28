@@ -15,6 +15,10 @@ import { Elevator } from './classes/elevator.js';
 import { PowerUp } from './classes/powerup.js';
 import { GenericThing } from './classes/genericThing.js';
 import { FloatingText, floatingTexts } from './classes/floatingText.js';
+import { Particle } from './classes/particle.js';
+import { SlopGun } from './classes/slopgun.js';
+import { Slopper } from './classes/slopper.js';
+import { WaterCooler } from './classes/watercooler.js';
 
 import { createImage, createImageAsync } from './utils/images.js';
 
@@ -42,7 +46,9 @@ import {
 	taskCount,
 	enemyFrequency,
 	power,
-	showStats
+	enemy,
+	showStats,
+	invincible
 } from './constants.js';
 
 const canvas = document.querySelector('canvas');
@@ -56,12 +62,16 @@ let coworker;
 let printer;
 let desk;
 let coffee;
+let slopGun;
+let slopper;
+let waterCooler;
 let elevator;
 let platforms = [];
 let genericThings = [];
 let trellos = [];
 let enemies = [];
 let powerUps = [];
+let particles = [];
 
 let admin;
 let tasks;
@@ -93,6 +103,9 @@ async function init() {
 		},
 		up: {
 			pressed: false
+		},
+		down: {
+			pressed: false
 		}
 	};
 
@@ -111,10 +124,13 @@ async function init() {
 	enemies = [];
 	powerUps = [];
 	genericThings = [];
+	particles = [];
 	printer = null;
+	slopper = null;
 	desk = null;
 	coffee = null;
 	elevator = null;
+	slopGun = null;
 
 	let floorPlatformImage = await createImageAsync(floorPlatform);
 	let cubicleOneImage = await createImageAsync(cubicleOne);
@@ -126,7 +142,7 @@ async function init() {
 				c,
 				canvas,
 				position: {
-					x: gsap.utils.random(400, 4500),
+					x: gsap.utils.random(900, 3000),
 					y: 100
 				},
 				velocity: {
@@ -141,54 +157,69 @@ async function init() {
 		);
 	}
 
-	// printer = new Printer({
-	// 	c,
-	// 	x: 2000,
-	// 	y: canvas.height - floor,
-	// 	block: false,
-	// 	text: 'printer'
-	// });
+	printer = new Printer({
+		c,
+		x: 2000,
+		y: canvas.height - floor,
+		block: false,
+		text: 'printer'
+	});
 
-	// coffee = new Coffee({
-	// 	c,
-	// 	x: 3200,
-	// 	y: canvas.height - floor,
-	// 	block: false
-	// });
+	coffee = new Coffee({
+		c,
+		x: 3200,
+		y: canvas.height - floor,
+		block: false
+	});
+
+	waterCooler = new WaterCooler({
+		c,
+		x: 930,
+		y: canvas.height - floor,
+		block: false
+	});
 
 	// POWERUPS;
-	// if (power !== 'coworker') {
-	// 	powerUps = [
-	// 		new PowerUp({
-	// 			c,
-	// 			canvas,
-	// 			position: {
-	// 				x: 3600,
-	// 				y: canvas.height - 700
-	// 			},
-	// 			energy,
-	// 			admin,
-	// 			player
-	// 		})
-	// 	];
-	// }
+	if (power === 'ticket') {
+		powerUps = [
+			new PowerUp({
+				c,
+				canvas,
+				position: {
+					x: 3600,
+					y: canvas.height - 700
+				},
+				energy,
+				admin,
+				player
+			})
+		];
+	}
 
-	// if (power == 'coworker') {
-	// 	coworker = new Coworker({
-	// 		c,
-	// 		canvas,
-	// 		position: {
-	// 			x: 3900,
-	// 			y: canvas.height - floor - 200
-	// 		},
-	// 		velocity: {
-	// 			x: 1,
-	// 			y: 0
-	// 		},
-	// 		energy,
-	// 		admin
-	// 	});
-	// }
+	if (power == 'coworker') {
+		coworker = new Coworker({
+			c,
+			canvas,
+			position: {
+				x: 3900,
+				y: canvas.height - floor - 200
+			},
+			velocity: {
+				x: 1,
+				y: 0
+			},
+			energy,
+			admin
+		});
+	}
+
+	if (power == 'ai') {
+		slopGun = new SlopGun({
+			c,
+			x: 400,
+			y: canvas.height - floor
+		});
+	}
 
 	desk = new Desk({
 		c,
@@ -205,6 +236,25 @@ async function init() {
 		block: false,
 		player
 	});
+
+	if (enemy === 'ai') {
+		slopper = new Slopper({
+			c,
+			x: 300,
+			y: canvas.height - floor,
+			block: false,
+			onSpawn: () => {
+				if (waterCooler) waterCooler.advance();
+				console.log('spawn');
+				enemies.push(
+					new Enemy({
+						c,
+						canvas
+					})
+				);
+			}
+		});
+	}
 
 	genericThings = [
 		new GenericThing({
@@ -274,26 +324,33 @@ async function init() {
 			y: canvas.height - cubicleTwoImage.height - floor,
 			image: cubicleTwoImage,
 			block: false
-		}),
-		new Platform({
-			c,
-			x: 5400,
-			y: canvas.height - cubicleOneImage.height - floor,
-			image: cubicleOneImage,
-			block: false
 		})
 	];
 
 	// enemies
-	// function spawnEnemy() {
-	// 	enemies.push(
-	// 		new Enemy({
-	// 			c,
-	// 			canvas
-	// 		})
-	// 	);
-	// }
-	// setInterval(spawnEnemy, enemyFrequency * 600);
+	if (enemy && enemy !== 'ai') {
+		console.log('enemy');
+		function spawnEnemy() {
+			enemies.push(
+				new Enemy({
+					c,
+					canvas
+				})
+			);
+		}
+		gsap.to(
+			{},
+			{
+				duration: 1,
+				repeatDelay: 4,
+				repeat: -1,
+				onRepeat: () => {
+					console.log('enemy spawn');
+					spawnEnemy();
+				}
+			}
+		);
+	}
 
 	if (showStats) {
 		gsap.set('.stats .bar', { autoAlpha: 1 });
@@ -320,62 +377,6 @@ function updatePositions() {
 		platform.velocity.x = 0;
 	});
 
-	enemies.forEach((enemy, index) => {
-		enemy.update();
-
-		// Remove if off-screen (fallen off canvas)
-		if (enemy.position.y > canvas.height + enemy.height) {
-			enemies.splice(index, 1); // Remove from array
-			return;
-		}
-
-		if (
-			objectsTouch({ object1: player, object2: enemy }) &&
-			!enemy.isColliding
-		) {
-			enemy.isColliding = true;
-			player.setState('damage', null, { text: 'enemy damage' });
-			energy.update(-10);
-		}
-	});
-
-	trellos.forEach((trello, index) => {
-		trello.update();
-
-		if (trello.position.y > canvas.height + trello.height) {
-			trellos.splice(index, 1);
-			tasks.complete();
-			return;
-		}
-
-		// trello
-		if (
-			collisionTop({
-				object1: player,
-				object2: trello
-			})
-		) {
-			if (trello.isCompleted) return;
-			player.trellosCompleted++;
-			trello.die(player.trellosCompleted);
-		}
-
-		if (collisionSide({ object1: player, object2: trello })) {
-			if (!trello.inflictingDamage && !trello.isCompleted) {
-				trello.inflictingDamage = true;
-				player.setState('damage', null, { text: '-1 psychic damage' });
-				energy.update(-10);
-				player.color = 'red';
-			}
-		} else {
-			if (trello.inflictingDamage) {
-				trello.inflictingDamage = false;
-				player.color = '#d2d6d8';
-				player.setState('idle', null, { override: true });
-			}
-		}
-	});
-
 	if (coworker) {
 		coworker.update();
 		const side = collisionLeftOrRight({ object1: player, object2: coworker });
@@ -398,15 +399,108 @@ function updatePositions() {
 		}
 	});
 
-	[printer, coffee, elevator, desk].forEach((item) => {
-		if (!item) return;
-		item.update?.();
-		if ('velocity' in item && item.velocity) {
-			item.velocity.x = 0;
+	[printer, coffee, waterCooler, elevator, desk, slopGun, slopper].forEach(
+		(item) => {
+			if (!item) return;
+			item.update?.();
+			if ('velocity' in item && item.velocity) {
+				item.velocity.x = 0;
+			}
+		}
+	);
+
+	enemies.forEach((enemy, index) => {
+		enemy.update();
+
+		// Remove if off-screen (fallen off canvas)
+		if (enemy.position.y > canvas.height + enemy.height) {
+			enemies.splice(index, 1);
+			return;
+		}
+
+		if (
+			objectsTouch({ object1: player, object2: enemy }) &&
+			!enemy.isColliding
+		) {
+			enemy.isColliding = true;
+			if (!invincible) {
+				player.setState('damage', null, { text: enemy.damageText });
+				energy.update(-10);
+			}
 		}
 	});
 
 	player.update();
+
+	trellos.forEach((trello, index) => {
+		trello.update();
+
+		if (trello.position.y > canvas.height + trello.height) {
+			trellos.splice(index, 1);
+			tasks.complete();
+			return;
+		}
+
+		if (
+			collisionTop({
+				object1: player,
+				object2: trello
+			})
+		) {
+			if (trello.isCompleted) return;
+			player.trellosCompleted++;
+			trello.die(player.trellosCompleted);
+		}
+
+		if (collisionSide({ object1: player, object2: trello })) {
+			if (!trello.inflictingDamage && !trello.isCompleted) {
+				trello.inflictingDamage = true;
+				if (!invincible) {
+					player.setState('damage', null, { text: '-1 psychic damage' });
+					energy.update(-10);
+					player.color = 'red';
+				}
+			}
+		} else {
+			if (trello.inflictingDamage) {
+				trello.inflictingDamage = false;
+				player.color = '#d2d6d8';
+				player.setState('idle', null, { override: true });
+			}
+		}
+	});
+
+	// update and draw particles
+	particles.forEach((particle, index) => {
+		particle.update();
+
+		// remove if off screen
+		if (
+			particle.position.x > canvas.width + 50 ||
+			particle.position.x < -50 ||
+			particle.position.y > canvas.height + 50
+		) {
+			particles.splice(index, 1);
+		}
+
+		// hit a trello?
+		trellos.forEach((trello) => {
+			if (
+				!trello.isCompleted &&
+				particle.position.x + particle.radius >= trello.position.x &&
+				particle.position.x - particle.radius <=
+					trello.position.x + trello.width &&
+				particle.position.y + particle.radius >= trello.position.y &&
+				particle.position.y - particle.radius <=
+					trello.position.y + trello.height
+			) {
+				particles.splice(index, 1);
+				player.trellosCompleted++;
+				trello.die();
+				admin.update(3);
+			}
+		});
+	});
 
 	floatingTexts.forEach((text) => text.draw());
 
@@ -471,7 +565,19 @@ function updatePositions() {
 					powerUp.position.x -= player.speed;
 				});
 
-				[printer, coffee, elevator, desk].forEach((item) => {
+				particles.forEach((particle) => {
+					particle.position.x -= player.speed;
+				});
+
+				[
+					printer,
+					coffee,
+					waterCooler,
+					elevator,
+					desk,
+					slopGun,
+					slopper
+				].forEach((item) => {
 					if (item?.position && typeof item.position.x === 'number') {
 						item.position.x -= player.speed;
 					}
@@ -513,6 +619,10 @@ function updatePositions() {
 					enemy.position.x += player.speed;
 				});
 
+				particles.forEach((particle) => {
+					particle.position.x += player.speed;
+				});
+
 				if (coworker) {
 					coworker.position.x += player.speed;
 				}
@@ -521,7 +631,15 @@ function updatePositions() {
 					powerUp.position.x += player.speed;
 				});
 
-				[elevator, printer, coffee, desk].forEach((item) => {
+				[
+					elevator,
+					printer,
+					coffee,
+					waterCooler,
+					desk,
+					slopGun,
+					slopper
+				].forEach((item) => {
 					if (item?.position && typeof item.position.x === 'number') {
 						item.position.x += player.speed;
 					}
@@ -530,11 +648,18 @@ function updatePositions() {
 		}
 	}
 
-	// platform and printer collision detection
-	[...platforms, printer, coffee, desk].forEach((platform) => {
-		if (!platform) return; // skip null/undefined
+	// slopgun pickup - standalone, outside platforms loop
+	if (
+		slopGun &&
+		!slopGun.collected &&
+		objectsTouch({ object1: player, object2: slopGun })
+	) {
+		slopGun.collect(player);
+	}
 
-		// Safety: only proceed if platform has a valid position (optional extra check)
+	// platform and printer collision detection
+	[...platforms, printer, coffee, waterCooler, desk].forEach((platform) => {
+		if (!platform) return;
 		if (!platform.position) return;
 
 		if (
@@ -591,6 +716,26 @@ function updatePositions() {
 			) {
 				player.setState('drink');
 				energy.update(100);
+				platform.drink();
+				lastKey = null;
+			}
+		}
+
+		if (
+			platform.isWaterCooler &&
+			hitSideOfPlatform({ object: player, platform })
+		) {
+			if (
+				energy.status < 100 &&
+				player.state !== 'drink' &&
+				lastKey === 'space'
+			) {
+				console.log(platform.isEmpty);
+				if (!platform.isEmpty) {
+					player.setState('drink');
+				}
+				platform.drink(player, energy);
+				lastKey = null;
 			}
 		}
 
@@ -602,7 +747,7 @@ function updatePositions() {
 			})
 		) {
 			if (player.canTriggerDeskAction && lastKey === 'space') {
-				player.canTriggerDeskAction = false; // prevent re-triggering immediately
+				player.canTriggerDeskAction = false;
 
 				if (admin.status <= 0 && tasks.status <= 0) {
 					player.setState('punch');
@@ -619,8 +764,8 @@ function updatePositions() {
 					floatingTexts.push(
 						new FloatingText({
 							c,
-							x: player.position.x,
-							y: player.position.y,
+							x: player.position.x - 200,
+							y: player.position.y - 300,
 							text: 'oh no, more work to finish',
 							color: '#e03838'
 						})
@@ -657,17 +802,7 @@ function updatePositions() {
 
 	// lose condition
 	if (player.position.y > canvas.height) {
-		lose(); // immediately die, no animation
-	}
-
-	// sprite switching
-	if (player.shooting) {
-		player.currentSprite = player.sprites.shoot.fireFlower.right;
-
-		if (lastKey === 'left')
-			player.currentSprite = player.sprites.shoot.fireFlower.left;
-
-		return;
+		lose();
 	}
 
 	// sprite jump
@@ -694,7 +829,6 @@ function initEvents() {
 			case 83:
 			case 40:
 				lastKey = 'down';
-
 				break;
 
 			case 68:
@@ -717,7 +851,6 @@ function initEvents() {
 					keys.up.pressed = true;
 					player.velocity.y -= 30;
 					player.setState('jump', player.isLeft ? 'left' : 'right');
-
 					player.jumpCount++;
 				}
 
@@ -725,6 +858,31 @@ function initEvents() {
 
 			case 32:
 				lastKey = 'space';
+
+				break;
+
+			case 70:
+				if (!player.powerUps.slopGun) break;
+
+				player.setState('shoot', player.isLeft ? 'left' : 'right');
+				if (waterCooler) waterCooler.advance();
+
+				const bulletVelocity = player.isLeft ? -20 : 20;
+				particles.push(
+					new Particle({
+						c,
+						position: {
+							x: player.position.x + player.width / 2,
+							y: player.position.y + 115
+						},
+						velocity: {
+							x: bulletVelocity,
+							y: 0
+						},
+						radius: 10,
+						color: '#C65DF4'
+					})
+				);
 				break;
 		}
 	});
@@ -734,9 +892,7 @@ function initEvents() {
 			case 65:
 			case 37:
 				keys.left.pressed = false;
-
 				player.setState('idle');
-
 				break;
 
 			case 83:
@@ -747,9 +903,7 @@ function initEvents() {
 			case 68:
 			case 39:
 				keys.right.pressed = false;
-
 				player.setState('idle');
-
 				break;
 
 			case 87:
@@ -760,4 +914,4 @@ function initEvents() {
 	});
 }
 
-export { init, initEvents, game, trellos, lose, keys, coffee };
+export { init, initEvents, game, trellos, lose, keys, coffee, particles };

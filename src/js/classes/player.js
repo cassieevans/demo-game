@@ -5,6 +5,8 @@ let spriteIdleRight = new URL('../../img/idle-right.png', import.meta.url);
 
 let spriteJumpRight = new URL('../../img/jump-right.png', import.meta.url);
 let spriteJumpLeft = new URL('../../img/jump-left.png', import.meta.url);
+let spriteShootRight = new URL('../../img/shoot-right.png', import.meta.url);
+let spriteShootLeft = new URL('../../img/shoot-left.png', import.meta.url);
 let spriteLandRight = new URL('../../img/land-right.png', import.meta.url);
 let spriteLandLeft = new URL('../../img/land-left.png', import.meta.url);
 
@@ -29,6 +31,8 @@ export class Player {
 		this.c = c;
 		this.canvas = canvas;
 		this.speed = 20;
+
+		this.shooting = false;
 
 		this.isLeft = false;
 
@@ -59,6 +63,10 @@ export class Player {
 				right: createImage(spriteRunRight),
 				left: createImage(spriteRunLeft)
 			},
+			shoot: {
+				right: createImage(spriteShootRight),
+				left: createImage(spriteShootLeft)
+			},
 			jump: {
 				right: createImage(spriteJumpRight),
 				left: createImage(spriteJumpLeft)
@@ -71,6 +79,10 @@ export class Player {
 			damage: createImage(spriteDamage),
 			death: createImage(spriteDeath),
 			drink: createImage(spriteDrinkCoffee)
+		};
+
+		this.powerUps = {
+			slopGun: true
 		};
 
 		this.currentSprite = this.sprites.idle.right;
@@ -156,7 +168,7 @@ export class Player {
 
 		// Allow idle to always override - but some states are solid blocks
 		if (!override) {
-			const blockingStates = ['drink', 'damage', 'death'];
+			const blockingStates = ['damage', 'death'];
 			if (
 				blockingStates.includes(this.state) &&
 				!blockingStates.includes(newState)
@@ -202,6 +214,10 @@ export class Player {
 				this.punch();
 				break;
 
+			case 'shoot':
+				this.shoot(direction);
+				break;
+
 			default:
 				console.warn(`Unknown state: ${newState}`);
 		}
@@ -213,12 +229,12 @@ export class Player {
 
 		this.frames = 0;
 
-		// this.anim = gsap.to(this, {
-		// 	frames: 7,
-		// 	duration: 0.5,
-		// 	ease: 'steps(7)',
-		// 	repeat: -1
-		// });
+		this.anim = gsap.to(this, {
+			frames: 7,
+			duration: 0.5,
+			ease: 'steps(7)',
+			repeat: -1
+		});
 	}
 
 	idle() {
@@ -230,13 +246,13 @@ export class Player {
 			? this.sprites.idle.left
 			: this.sprites.idle.right;
 
-		// this.anim = gsap.to(this, {
-		// 	frames: 5,
-		// 	duration: 10,
-		// 	ease: 'none', // steps(5)
-		// 	repeat: -1,
-		// 	yoyo: true
-		// });
+		this.anim = gsap.to(this, {
+			frames: 5,
+			duration: 1,
+			ease: 'steps(5)', // steps(5)
+			repeat: -1,
+			yoyo: true
+		});
 	}
 
 	land() {
@@ -300,10 +316,6 @@ export class Player {
 	}
 
 	drink() {
-		coffee.toggleFrame();
-
-		game.disableUserInput = true;
-
 		this.frames = 0;
 		this.currentSprite = this.sprites.drink;
 
@@ -314,8 +326,6 @@ export class Player {
 			repeat: 1,
 			yoyo: true,
 			onComplete: () => {
-				game.disableUserInput = false;
-				coffee.toggleFrame();
 				this.setState('idle', null, { override: true });
 			},
 			onStart: () => {
@@ -323,17 +333,6 @@ export class Player {
 				audio.drink.play();
 			}
 		});
-
-		// 🆕 Add floating text
-		floatingTexts.push(
-			new FloatingText({
-				c: this.c,
-				x: this.position.x,
-				y: this.position.y,
-				text: 'mmm coffee',
-				color: '#3eaa69'
-			})
-		);
 	}
 
 	die() {
@@ -376,6 +375,25 @@ export class Player {
 			yoyo: true,
 			ease: 'steps(4)',
 			onComplete: () => lose()
+		});
+	}
+
+	shoot(direction) {
+		if (direction === 'left') {
+			this.currentSprite = this.sprites.shoot.left;
+			this.frames = 5;
+		} else {
+			this.currentSprite = this.sprites.shoot.right;
+			this.frames = 0;
+		}
+
+		this.anim = gsap.to(this, {
+			frames: direction === 'left' ? 0 : 5,
+			duration: 1,
+			ease: 'steps(5 )',
+			onComplete: () => {
+				this.setState('idle', null, { override: true });
+			}
 		});
 	}
 }

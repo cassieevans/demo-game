@@ -10,7 +10,7 @@ import { SparkleEmitter } from '../classes/sparkleEmitter.js';
 import { createImage } from '../utils/images.js';
 
 let sotb = new URL('../../img/sotb.png', import.meta.url);
-let chatGPT = new URL('../../img/chat.png', import.meta.url);
+let ai = new URL('../../img/ai.png', import.meta.url);
 
 import { power, mute } from '../constants.js';
 import { audio } from '../audio.js';
@@ -38,8 +38,8 @@ export class PowerUp {
 		if (power === 'ticket') {
 			this.image = createImage(sotb);
 		}
-		if (power === 'chatGPT') {
-			this.image = createImage(chatGPT);
+		if (power === 'ai') {
+			this.image = createImage(ai);
 		}
 
 		this.animate();

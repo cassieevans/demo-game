@@ -1,4 +1,5 @@
 import { createImage } from '../utils/images.js';
+import { floatingTexts, FloatingText } from './floatingText.js';
 
 let spriteCoffee = new URL('../../img/coffee.png', import.meta.url);
 let coffeeImage = createImage(spriteCoffee);
@@ -66,5 +67,17 @@ export class Coffee {
 
 	update() {
 		this.draw();
+	}
+
+	drink() {
+		floatingTexts.push(
+			new FloatingText({
+				c: this.c,
+				x: this.position.x,
+				y: 400,
+				text: 'mmm coffee',
+				color: '#3f2f2cff'
+			})
+		);
 	}
 }

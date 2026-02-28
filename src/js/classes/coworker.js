@@ -196,8 +196,8 @@ export class Coworker {
 				this.setState('walk', this.direction);
 				gsap.delayedCall(1.2, () => (this.canChat = true));
 
-				this.energy.update(+20);
-				this.admin.update(-4);
+				this.energy.update(-20);
+				this.admin.update(-3);
 			},
 			onStart: () => {
 				if (mute) return;

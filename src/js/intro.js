@@ -94,8 +94,7 @@ export function playIntro() {
 		}
 	}
 
-	let jargon =
-		'synergestic actionables, onboard an albatross, parking lot for now - hammer it out all hands on deck. Touch base off-line and circle back.';
+	let jargon = `Let's table this low hanging fruit and look for synergestic actionables to really move the needle, parking lot for now - all hands on deck. Touch base off-line and circle back.`;
 
 	let typeJargon = gsap
 		.timeline({

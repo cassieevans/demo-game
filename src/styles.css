@@ -46,7 +46,7 @@ canvas,
 
 .intro-text {
     display: block;
-    font-size: 30vw;
+    font-size: 20vw;
     position: fixed;
     top: 5vh;
     width: 100%;
@@ -193,10 +193,6 @@ canvas,
 .tasks img {
     width: 45px;
     image-rendering: pixelated;
-}
-
-.admin-tasks img {
-    opacity: 0;
 }
 
 #grid {

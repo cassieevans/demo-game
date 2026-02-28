@@ -1,45 +1,60 @@
 import gsap from 'gsap';
+const adminCount = 4;
 
 export class AdminBar {
 	constructor() {
+		this.status = adminCount;
 		this.DOM = {};
-		this.DOM.tasks = document.querySelectorAll('.admin-tasks img');
+		this.DOM.container = document.querySelector('.admin-tasks');
 
-		this.status = this.DOM.tasks.length;
+		const baseImg = this.DOM.container.querySelector('img');
+		this.baseImg = baseImg.cloneNode(true);
 
-		this.progress = gsap.fromTo(
-			this.DOM.tasks,
-			{
-				opacity: 0,
-				rotation: -360,
-				scale: 0
-			},
-			{
-				opacity: 1,
-				rotation: 0,
-				scale: 1,
-				stagger: 0.5,
-				paused: true,
-				ease: 'none'
-			}
-		);
-		this.set(0.01);
-	}
-
-	set(duration = 0.3) {
-		gsap.to(this.progress, {
-			progress: this.status / this.DOM.tasks.length,
-			duration: duration,
-			ease: 'none'
-		});
+		this.DOM.container.innerHTML = '';
+		for (let i = 0; i < adminCount; i++) {
+			const clone = this.baseImg.cloneNode(true);
+			this.DOM.container.appendChild(clone);
+		}
+		this.DOM.tasks = gsap.utils.toArray('.admin-tasks img');
 	}
 
 	update(amount) {
-		if (this.status === 0 || this.status > this.DOM.tasks.length) return;
+		const times = Math.abs(amount);
+		for (let i = 0; i < times; i++) {
+			if (amount > 0) {
+				this.add();
+			} else {
+				this.complete();
+			}
+		}
+	}
 
-		let newStatus = (this.status += amount);
-		this.status = newStatus;
+	add() {
+		const clone = this.baseImg.cloneNode(true);
+		this.DOM.container.appendChild(clone);
+		this.DOM.tasks = gsap.utils.toArray('.admin-tasks img');
+		this.status += 1;
+		gsap.fromTo(
+			clone,
+			{ scale: 0, rotation: -360, opacity: 0 },
+			{ scale: 1, rotation: 0, opacity: 1 }
+		);
+	}
 
-		this.set();
+	complete() {
+		if (this.status <= 0) return;
+		const index = this.status - 1;
+		this.status -= 1;
+		gsap.to(this.DOM.tasks[index], {
+			rotation: 'random([-360, 360])',
+			scale: 0,
+			opacity: 0,
+			duration: 0.8,
+			delay: 1.2,
+			ease: 'back.in',
+			onComplete: () => {
+				this.DOM.tasks[index].remove();
+			}
+		});
 	}
 }

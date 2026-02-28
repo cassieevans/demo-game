@@ -4,6 +4,12 @@ export let floatingTexts = [];
 
 export class FloatingText {
 	constructor({ c, x, y, text, color }) {
+		if (
+			text === '-1 psychic damage' &&
+			floatingTexts.filter((t) => t.text === '-1 psychic damage').length >= 2
+		) {
+			return;
+		}
 		this.c = c;
 		this.x = x;
 		this.y = y + 100;
@@ -23,7 +29,7 @@ export class FloatingText {
 		this.timeline
 			.to(this, {
 				y: '-=400',
-				duration: 5,
+				duration: 2.5,
 				ease: 'power1.out'
 			})
 			.to(
@@ -38,9 +44,10 @@ export class FloatingText {
 	}
 
 	draw() {
+		if (!this.c) return;
 		this.c.save();
 		this.c.globalAlpha = this.opacity;
-		this.c.font = '35px PixelFlicker';
+		this.c.font = '40px PixelFlicker';
 		this.c.fillStyle = this.color;
 		this.c.fillText(this.text, this.x, this.y);
 		this.c.restore();
