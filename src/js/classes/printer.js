@@ -117,22 +117,22 @@ export class Printer {
 			});
 			this.papers.push(paper);
 
-			gsap.to(paper, {
-				physics2D: {
-					velocity: 'random(400, 700)',
-					angle: 'random(-10, -80)', // steeper upward angle
-					gravity: 800 // lower gravity = longer hang time
-				},
-				duration: 10,
-				scale: 1,
-				onComplete: () => {
-					this.papers = this.papers.filter((p) => p !== paper);
-				},
-				onStart: () => {
-					if (mute) return;
-					audio.print.play();
-				}
-			});
+			// gsap.to(paper, {
+			// 	physics2D: {
+			// 		velocity: 'random(400, 700)',
+			// 		angle: 'random(-10, -80)', // steeper upward angle
+			// 		gravity: 800 // lower gravity = longer hang time
+			// 	},
+			// 	duration: 10,
+			// 	scale: 1,
+			// 	onComplete: () => {
+			// 		this.papers = this.papers.filter((p) => p !== paper);
+			// 	},
+			// 	onStart: () => {
+			// 		if (mute) return;
+			// 		audio.print.play();
+			// 	}
+			// });
 		}
 	}
 }

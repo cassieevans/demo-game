@@ -108,30 +108,30 @@ export class Trello {
 		if (this.isCompleted) return;
 		this.isCompleted = true;
 
-		gsap.to(this.position, {
-			physics2D: {
-				velocity: 'random(400, 800)',
-				angle: 'random([-40, 240])',
-				gravity: 'random(1000, 2000)'
-			},
-			duration: 1.4,
-			ease: 'power2.in',
-			onStart: () => {
-				if (mute) return;
-				audio.squash.play();
-			}
-		});
+		// gsap.to(this.position, {
+		// 	physics2D: {
+		// 		velocity: 'random(400, 800)',
+		// 		angle: 'random([-40, 240])',
+		// 		gravity: 'random(1000, 2000)'
+		// 	},
+		// 	duration: 1.4,
+		// 	ease: 'power2.in',
+		// 	onStart: () => {
+		// 		if (mute) return;
+		// 		audio.squash.play();
+		// 	}
+		// });
 
-		gsap.to(this, {
-			rotation: 'random([-6.28, 6.28])', // approximately -360° to 360° in radians
-			duration: 1,
-			ease: 'power2.out'
-		});
+		// gsap.to(this, {
+		// 	rotation: 'random([-6.28, 6.28])', // approximately -360° to 360° in radians
+		// 	duration: 1,
+		// 	ease: 'power2.out'
+		// });
 
-		gsap.to(this, {
-			opacity: 0,
-			delay: 1,
-			ease: 'power2.out'
-		});
+		// gsap.to(this, {
+		// 	opacity: 0,
+		// 	delay: 1,
+		// 	ease: 'power2.out'
+		// });
 	}
 }
