@@ -28,7 +28,6 @@ export class SlopGun {
 			duration: 1.5,
 			repeat: -1,
 			repeatDelay: 2,
-			transformOrigin: 'center bottom'
 		});
 	}
 

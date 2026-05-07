@@ -6,8 +6,8 @@ const tech2 = new URL('../../img/techdebt2.png', import.meta.url);
 const tech3 = new URL('../../img/techdebt3.png', import.meta.url);
 const tech4 = new URL('../../img/techdebt4.png', import.meta.url);
 const tech5 = new URL('../../img/techdebt5.png', import.meta.url);
-const spriteDatePicker = new URL('../../img/datepicker.png', import.meta.url);
-const spriteBug = new URL('../../img/react.png', import.meta.url);
+const safari = new URL('../../img/safari.png', import.meta.url);
+const spriteBug = new URL('../../img/git.png', import.meta.url);
 
 const aiSprites = [tech1, tech2, tech3, tech4, tech5];
 
@@ -31,13 +31,13 @@ export class Enemy {
 			this.image = createImage(aiSprites[randomIndex]);
 			this.damageText = '-1 technical debt';
 		}
-		if (enemy === 'date') {
-			this.image = createImage(spriteDatePicker);
-			this.damageText = '-1 timezone damage';
+		if (enemy === 'safari') {
+			this.image = createImage(safari);
+			this.damageText = '-1 browser compatibility';
 		}
-		if (enemy === 'react') {
+		if (enemy === 'github') {
 			this.image = createImage(spriteBug);
-			this.damageText = '-1 for overengineering';
+			this.damageText = 'oh no github is down';
 		}
 	}
 

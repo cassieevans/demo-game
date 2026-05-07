@@ -229,12 +229,12 @@ export class Player {
 
 		this.frames = 0;
 
-		// this.anim = gsap.to(this, {
-		// 	frames: 7,
-		// 	duration: 0.5,
-		// 	ease: 'steps(7)',
-		// 	repeat: -1
-		// });
+		this.anim = gsap.to(this, {
+			frames: 7,
+			duration: 0.5,
+			ease: 'steps(7)',
+			repeat: -1
+		});
 	}
 
 	idle() {
@@ -246,13 +246,13 @@ export class Player {
 			? this.sprites.idle.left
 			: this.sprites.idle.right;
 
-		// this.anim = gsap.to(this, {
-		// 	frames: 5,
-		// 	duration: 10,
-		// 	ease: 'none', // steps(5)
-		// 	repeat: -1,
-		// 	yoyo: true
-		// });
+		this.anim = gsap.to(this, {
+			frames: 5,
+			duration: 1,
+			ease: 'steps(5)', // steps(5)
+			repeat: -1,
+			yoyo: true
+		});
 	}
 
 	land() {

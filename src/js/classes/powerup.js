@@ -9,7 +9,7 @@ import { SparkleEmitter } from '../classes/sparkleEmitter.js';
 
 import { createImage } from '../utils/images.js';
 
-let sotb = new URL('../../img/sotb.png', import.meta.url);
+let ticket = new URL('../../img/hey.png', import.meta.url);
 let ai = new URL('../../img/ai.png', import.meta.url);
 
 import { power, mute } from '../constants.js';
@@ -36,7 +36,7 @@ export class PowerUp {
 		this.scale = 1;
 
 		if (power === 'ticket') {
-			this.image = createImage(sotb);
+			this.image = createImage(ticket);
 		}
 		if (power === 'ai') {
 			this.image = createImage(ai);
@@ -47,7 +47,7 @@ export class PowerUp {
 		this.sparkleEmitter = new SparkleEmitter({
 			c: this.c,
 			targetObject: this,
-			color: power === 'ticket' ? '#C769B3' : '#17ae72ff'
+			color: power === 'ticket' ? '#ff4d00' : '#17ae72ff'
 		});
 		this.sparkleEmitter.start();
 	}
@@ -102,8 +102,8 @@ export class PowerUp {
 				c: this.c,
 				x: this.position.x,
 				y: this.position.y + 200,
-				text: '+1 powerup collected',
-				color: 'teal' // teal, red
+				text: power === 'ticket' ? 'knowledge gained!' : 'tokens acquired!',
+				color: power === 'ticket' ? '#ff4d00' : '#17ae72ff'
 			})
 		);
 
@@ -113,15 +113,15 @@ export class PowerUp {
 	}
 
 	animate() {
-		// CustomWiggle.create('myWiggle', { wiggles: 8, type: 'uniform' });
-		// gsap.to(this, {
-		// 	rotation: 0.5,
-		// 	scale: 0.8,
-		// 	yoyo: true,
-		// 	ease: 'myWiggle',
-		// 	duration: 0.8,
-		// 	repeat: -1,
-		// 	repeatDelay: 0.8
-		// });
+		CustomWiggle.create('myWiggle', { wiggles: 8, type: 'uniform' });
+		gsap.to(this, {
+			rotation: 0.5,
+			scale: 0.8,
+			yoyo: true,
+			ease: 'myWiggle',
+			duration: 0.8,
+			repeat: -1,
+			repeatDelay: 0.8
+		});
 	}
 }

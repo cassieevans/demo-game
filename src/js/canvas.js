@@ -157,27 +157,27 @@ async function init() {
 		);
 	}
 
-	// printer = new Printer({
-	// 	c,
-	// 	x: 2000,
-	// 	y: canvas.height - floor,
-	// 	block: false,
-	// 	text: 'printer'
-	// });
+	printer = new Printer({
+		c,
+		x: 2000,
+		y: canvas.height - floor,
+		block: false,
+		text: 'printer'
+	});
 
 	// energy boosts
-	// coffee = new Coffee({
-	// 	c,
-	// 	x: 3200,
-	// 	y: canvas.height - floor,
-	// 	block: false
-	// });
-	// waterCooler = new WaterCooler({
-	// 	c,
-	// 	x: 930,
-	// 	y: canvas.height - floor,
-	// 	block: false
-	// });
+	coffee = new Coffee({
+		c,
+		x: 3200,
+		y: canvas.height - floor,
+		block: false
+	});
+	waterCooler = new WaterCooler({
+		c,
+		x: 930,
+		y: canvas.height - floor,
+		block: false
+	});
 
 	// POWERUPS;
 	if (power === 'ticket') {
