@@ -14,10 +14,6 @@ import speakerOne from '../audio/speakers/audio-1.wav';
 import speakerTwo from '../audio/speakers/audio-2.wav';
 import speakerThree from '../audio/speakers/audio-3.wav';
 import speakerFour from '../audio/speakers/audio-4.wav';
-import speakerFive from '../audio/speakers/audio-5.wav';
-import speakerSix from '../audio/speakers/audio-6.wav';
-import speakerSeven from '../audio/speakers/audio-7.wav';
-import speakerEight from '../audio/speakers/audio-8.wav';
 
 import { mute } from './constants.js';
 
@@ -68,22 +64,6 @@ export const audio = {
 	}),
 	speaker4: new Howl({
 		src: [speakerFour],
-		volume: 0.3
-	}),
-	speaker5: new Howl({
-		src: [speakerFive],
-		volume: 0.3
-	}),
-	speaker6: new Howl({
-		src: [speakerSix],
-		volume: 0.3
-	}),
-	speaker7: new Howl({
-		src: [speakerSeven],
-		volume: 0.3
-	}),
-	speaker8: new Howl({
-		src: [speakerEight],
 		volume: 0.3
 	})
 };

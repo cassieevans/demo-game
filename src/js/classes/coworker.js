@@ -43,6 +43,8 @@ export class Coworker {
 		this.width = 80;
 		this.height = 80;
 
+		this.num = 3
+
 		this.energy = energy;
 		this.admin = admin;
 
@@ -74,13 +76,7 @@ export class Coworker {
 			audio.speaker1,
 			audio.speaker2,
 			audio.speaker3,
-			audio.speaker4,
-			audio.speaker5,
-			audio.speaker6,
-			audio.speaker7,
-			audio.speaker8,
-			audio.speaker9,
-			audio.speaker10
+			audio.speaker4
 		];
 	}
 
@@ -204,13 +200,9 @@ export class Coworker {
 
 				console.log('play audio');
 
-				if (this.firstSpeaker) {
-					this.firstSpeaker = false;
-					this.clips[0].play();
-				} else {
-					let speaker = gsap.utils.random(this.clips);
-					speaker.play();
-				}
+				let speaker = gsap.utils.wrap(this.clips, this.num);
+				speaker.play();
+				this.num++
 			}
 		});
 	}
