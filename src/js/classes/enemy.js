@@ -7,7 +7,7 @@ const tech3 = new URL('../../img/techdebt3.png', import.meta.url);
 const tech4 = new URL('../../img/techdebt4.png', import.meta.url);
 const tech5 = new URL('../../img/techdebt5.png', import.meta.url);
 const spriteDatePicker = new URL('../../img/datepicker.png', import.meta.url);
-const spriteBug = new URL('../../img/bug.png', import.meta.url);
+const spriteBug = new URL('../../img/react.png', import.meta.url);
 
 const aiSprites = [tech1, tech2, tech3, tech4, tech5];
 
@@ -15,8 +15,8 @@ export class Enemy {
 	constructor({ c, canvas }) {
 		this.c = c;
 		this.canvas = canvas;
-		this.width = 60;
-		this.height = 60;
+		this.width = 80;
+		this.height = 80;
 		this.position = {
 			x: Math.random() * (canvas.width - this.width),
 			y: -this.height
@@ -33,11 +33,11 @@ export class Enemy {
 		}
 		if (enemy === 'date') {
 			this.image = createImage(spriteDatePicker);
-			this.damageText = 'timezone damage';
+			this.damageText = '-1 timezone damage';
 		}
-		if (enemy === 'safari') {
+		if (enemy === 'react') {
 			this.image = createImage(spriteBug);
-			this.damageText = 'damage';
+			this.damageText = '-1 for overengineering';
 		}
 	}
 
