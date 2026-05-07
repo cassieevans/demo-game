@@ -361,7 +361,6 @@ async function init() {
 	scrollOffset = 0;
 }
 
-// Here be dragons!
 function updatePositions() {
 	// clear canvas
 	c.fillStyle = '#8aa1a4';
